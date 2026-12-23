@@ -133,7 +133,7 @@
 
         .hero { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; position: relative; }
         .hero-main {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 48px 48px 200px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 48px 48px 220px;
             position: relative; overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; justify-content: center; min-height: 360px;
         }
         .hero-main::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 240, 255, 0.1), transparent 60%); pointer-events: none; }
@@ -150,7 +150,7 @@
 
         .hero-avatar { position: absolute; top: 40px; left: 48px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .hero-avatar-ring {
-            position: relative; width: 110px; height: 110px; border-radius: 50%; padding: 3px;
+            position: relative; width: 140px; height: 140px; border-radius: 50%; padding: 3px;
             background: conic-gradient(from 0deg, #00f0ff, #b400ff, #ff00e5, #00ff88, #00f0ff);
             animation: spinRing 6s linear infinite; box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 60px rgba(180, 0, 255, 0.2);
         }
@@ -260,6 +260,26 @@
         .ai-card h4 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; text-transform: uppercase; }
         .ai-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
 
+        /* AI Logo Buttons */
+        .ai-logo-link {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 48px; height: 48px; border-radius: 10px; overflow: hidden;
+            border: 1px solid rgba(180, 0, 255, 0.3);
+            transition: var(--transition);
+            margin-bottom: 16px;
+            position: relative;
+            cursor: pointer;
+        }
+        .ai-logo-link:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+            transform: scale(1.08);
+        }
+        .ai-logo-link img {
+            width: 100%; height: 100%; object-fit: contain;
+            display: block;
+        }
+
         .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(180px, auto); gap: 16px; }
         .bento-item {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
@@ -347,6 +367,24 @@
         .contact-card.primary .contact-card-label { color: rgba(0, 0, 0, 0.7); }
         .contact-card-value { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: uppercase; }
 
+        .contact-note {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            padding: 12px;
+            background: rgba(0, 240, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: var(--radius-sm);
+            margin-top: 8px;
+            letter-spacing: 0.04em;
+        }
+        .contact-note i {
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
         .footer { margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 0.85rem; color: var(--text-muted); }
         .footer-brand { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em; }
         .footer-brand em { font-style: normal; color: var(--accent); }
@@ -397,13 +435,14 @@
             .contact-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
             .nav-logo-img { width: 28px; height: 28px; }
+            .hero-avatar-ring { width: 120px; height: 120px; }
         }
         @media (max-width: 600px) {
             .bento { grid-template-columns: 1fr; }
             .bento-item.large, .bento-item.wide { grid-column: span 1; }
             .hero-main { padding: 200px 24px 32px; }
             .hero-avatar { top: 24px; left: 24px; }
-            .hero-avatar-ring { width: 90px; height: 90px; }
+            .hero-avatar-ring { width: 110px; height: 110px; }
             .hero-title { font-size: 1.5rem; }
             .ai-section { padding: 32px 24px; }
             .ai-title { font-size: 1.2rem; }
@@ -425,6 +464,7 @@
             .bento-meter-fill { background: #333 !important; }
             .contact-card.primary { background: #f5f5f5 !important; color: black !important; }
             .ai-section { background: #fafafa !important; border: 2px solid #ddd !important; }
+            .ai-logo-link { border: 1px solid #ddd !important; }
         }
     </style>
 </head>
@@ -474,7 +514,7 @@
                     <span class="dot"></span>
                     Sistema operativo · Disponible para proyectos
                 </div>
-                <div class="hero-role">Técnico Superior en Análisis de Sistemas · IFTS 21</div>
+                <div class="hero-role">Técnico Superior en Análisis de Sistemas</div>
                 <h1 class="hero-title">
                     <strong>Análisis de Sistemas</strong> <em>&amp;</em><br>
                     Desarrollo Java
@@ -515,24 +555,19 @@
                     </div>
                 </div>
                 <div class="ai-grid">
+                    <!-- Qwen card with clickable logo -->
                     <div class="ai-card">
-                        <div class="ai-card-icon" style="color: var(--accent); background: rgba(0, 240, 255, 0.1); border-color: rgba(0, 240, 255, 0.3);">
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 28px; height: 28px;">
-                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z" fill="currentColor" opacity="0.2"/>
-                                <path d="M12 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c1.66 0 3.16-.67 4.24-1.76L14.83 14.83A3.98 3.98 0 0 1 12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4c1.1 0 2.1.45 2.83 1.17l1.41-1.41A5.98 5.98 0 0 0 12 6z" fill="currentColor"/>
-                            </svg>
-                        </div>
+                        <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a Qwen">
+                            <img src="qw.png" alt="Qwen logo">
+                        </a>
                         <h4>Qwen</h4>
                         <p>Modelo de lenguaje avanzado para razonamiento complejo, generación de código y análisis de arquitectura de software.</p>
                     </div>
+                    <!-- DeepSeek card with clickable logo -->
                     <div class="ai-card">
-                        <div class="ai-card-icon" style="color: var(--accent-3); background: rgba(180, 0, 255, 0.1); border-color: rgba(180, 0, 255, 0.3);">
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 28px; height: 28px;">
-                                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                                <path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                <circle cx="11" cy="11" r="3" fill="currentColor" opacity="0.5"/>
-                            </svg>
-                        </div>
+                        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a DeepSeek">
+                            <img src="ds.png" alt="DeepSeek logo">
+                        </a>
                         <h4>DeepSeek</h4>
                         <p>Optimización de algoritmos y resolución de problemas lógicos profundos con modelos de IA de razonamiento de última generación.</p>
                     </div>
@@ -687,7 +722,7 @@
                 <div class="edu-year">2024 — 2025</div>
                 <span class="edu-status"><span class="dot"></span> En curso · 95.83%</span>
                 <h3 class="edu-title">Tecnicatura Superior en Análisis de Sistemas</h3>
-                <p class="edu-school">IFTS N°21 · Turno Noche</p>
+                <p class="edu-school">Turno Noche</p>
             </div>
             <div class="edu-card">
                 <div class="edu-year">2024</div>
@@ -794,11 +829,15 @@
                 <div class="contact-card-label">WhatsApp directo</div>
                 <div class="contact-card-value">+54 9 11 3892-7021</div>
             </a>
-            <a href="mailto:ricardomedina1980@gmail.com" class="contact-card">
+            <a href="mailto:ric.medina@bue.edu.ar" class="contact-card">
                 <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
                 <div class="contact-card-label">Email</div>
-                <div class="contact-card-value">ricardomedina1980@gmail.com</div>
+                <div class="contact-card-value">ric.medina@bue.edu.ar</div>
             </a>
+            <div class="contact-note">
+                <i class="fas fa-info-circle"></i>
+                La vía de comunicación es únicamente por estos medios: email o WhatsApp.
+            </div>
         </div>
 
         <footer class="footer">
@@ -910,7 +949,7 @@
             } catch(e) {}
         }
 
-        document.querySelectorAll('.bento-item, .cert-card, .tool-chip, .contact-card, .nav-link, .nav-cta, .ai-card').forEach(el => {
+        document.querySelectorAll('.bento-item, .cert-card, .tool-chip, .contact-card, .nav-link, .nav-cta, .ai-card, .ai-logo-link').forEach(el => {
             el.addEventListener('mouseenter', () => playSound(1200, 'sine', 0.06, 0.02));
             el.addEventListener('click', () => { playSound(600, 'square', 0.08, 0.04); setTimeout(() => playSound(900, 'sine', 0.1, 0.03), 60); });
         });
@@ -1031,7 +1070,7 @@
 
                 utterance = new SpeechSynthesisUtterance(textToSpeak);
                 utterance.lang = 'es-ES';
-                utterance.rate = 0.75; // Velocidad reducida al 75% como se prefiere
+                utterance.rate = 0.75;
                 
                 utterance.onboundary = (event) => {
                     if (event.name === 'word') {
