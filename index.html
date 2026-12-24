@@ -133,7 +133,7 @@
 
         .hero { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 32px; position: relative; }
         .hero-main {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 48px 48px 240px;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px 48px 48px 280px;
             position: relative; overflow: hidden; transition: var(--transition); display: flex; flex-direction: column; justify-content: center; min-height: 360px;
         }
         .hero-main::before { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(0, 240, 255, 0.1), transparent 60%); pointer-events: none; }
@@ -150,7 +150,7 @@
 
         .hero-avatar { position: absolute; top: 40px; left: 48px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 10px; }
         .hero-avatar-ring {
-            position: relative; width: 170px; height: 170px; border-radius: 50%; padding: 3px;
+            position: relative; width: 200px; height: 200px; border-radius: 50%; padding: 3px;
             background: conic-gradient(from 0deg, #00f0ff, #b400ff, #ff00e5, #00ff88, #00f0ff);
             animation: spinRing 6s linear infinite; box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), 0 0 60px rgba(180, 0, 255, 0.2);
         }
@@ -261,10 +261,18 @@
         .ai-card h4 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; text-transform: uppercase; }
         .ai-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
 
-        /* AI Logo Buttons — duplicados y centrados */
+        /* DeepSeek name in lowercase Arial */
+        .ai-card h4.deepseek-name {
+            font-family: Arial, Helvetica, sans-serif;
+            text-transform: lowercase;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* AI Logo Buttons — más grandes y centrados */
         .ai-logo-link {
             display: flex; align-items: center; justify-content: center;
-            width: 96px; height: 96px; border-radius: 16px; overflow: hidden;
+            width: 120px; height: 120px; border-radius: 18px; overflow: hidden;
             border: 1px solid rgba(180, 0, 255, 0.3);
             transition: var(--transition);
             margin: 0 auto 18px auto;
@@ -293,7 +301,6 @@
         }
         .bento-item:hover::after { opacity: 1; }
         .bento-item:hover { border-color: var(--border-hover); transform: translateY(-4px); background: var(--bg-card-hover); box-shadow: 0 0 30px rgba(0, 240, 255, 0.1); }
-        .bento-item.large { grid-column: span 2; grid-row: span 2; }
         .bento-item.wide { grid-column: span 2; }
         .bento-item.tall { grid-row: span 2; }
         .bento-item.accent { background: linear-gradient(135deg, rgba(0, 240, 255, 0.06), rgba(180, 0, 255, 0.06)); border-color: rgba(0, 240, 255, 0.25); }
@@ -305,7 +312,6 @@
         }
         .bento-item:hover .bento-icon { background: var(--gradient-1); color: #000; transform: scale(1.08) rotate(-5deg); box-shadow: 0 0 24px rgba(0, 240, 255, 0.5); }
         .bento-title { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; letter-spacing: 0.02em; text-transform: uppercase; }
-        .bento-item.large .bento-title { font-size: 1.6rem; }
         .bento-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 16px; }
         .bento-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
         .bento-tag { padding: 5px 11px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 100px; font-size: 0.7rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
@@ -320,7 +326,7 @@
         .langs-block { margin-top: 28px; }
         .langs-title { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
         .langs-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-        .lang-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--accent); font-weight: 600; transition: var(--transition); }
+        .lang-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--accent); font-weight: 600; transition: var(--transition); cursor: pointer; }
         .lang-chip:hover { background: var(--gradient-1); color: #000; border-color: transparent; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); transform: translateY(-2px); }
         .lang-chip i { font-size: 0.9rem; }
 
@@ -365,7 +371,7 @@
         .tool-chip-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
         .tool-chip-level { font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; }
 
-        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 14px; }
         .contact-card:hover { border-color: var(--border-hover); transform: translateY(-4px); background: var(--bg-card-hover); box-shadow: 0 0 30px rgba(0, 240, 255, 0.1); }
         .contact-card.primary { background: var(--gradient-1); border: none; color: #000; }
@@ -374,7 +380,15 @@
         .contact-card.primary .contact-card-icon { background: rgba(0, 0, 0, 0.15); }
         .contact-card-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
         .contact-card.primary .contact-card-label { color: rgba(0, 0, 0, 0.7); }
-        .contact-card-value { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 600; text-transform: lowercase; }
+        .contact-card-value { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 600; }
+
+        /* Email destacado: Arial minúscula */
+        .contact-card.email-primary .contact-card-value {
+            font-family: Arial, Helvetica, sans-serif;
+            text-transform: lowercase;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
 
         .contact-note {
             grid-column: 1 / -1;
@@ -436,28 +450,28 @@
         @keyframes slideOut { to { transform: translateX(120%); opacity: 0; } }
 
         @media (max-width: 900px) {
-            .hero-main { padding: 260px 32px 32px; }
+            .hero-main { padding: 300px 32px 32px; }
             .hero-avatar { top: 32px; left: 32px; }
             .bento { grid-template-columns: repeat(2, 1fr); }
-            .bento-item.large, .bento-item.wide { grid-column: span 2; }
+            .bento-item.wide { grid-column: span 2; }
             .ai-grid { grid-template-columns: 1fr; }
             .contact-grid { grid-template-columns: 1fr; }
             .nav-links { display: none; }
             .nav-logo-img { width: 28px; height: 28px; }
-            .hero-avatar-ring { width: 150px; height: 150px; }
-            .ai-logo-link { width: 88px; height: 88px; }
+            .hero-avatar-ring { width: 170px; height: 170px; }
+            .ai-logo-link { width: 110px; height: 110px; }
         }
         @media (max-width: 600px) {
             .bento { grid-template-columns: 1fr; }
-            .bento-item.large, .bento-item.wide { grid-column: span 1; }
-            .hero-main { padding: 230px 24px 32px; }
+            .bento-item.wide { grid-column: span 1; }
+            .hero-main { padding: 270px 24px 32px; }
             .hero-avatar { top: 24px; left: 24px; }
-            .hero-avatar-ring { width: 140px; height: 140px; }
+            .hero-avatar-ring { width: 150px; height: 150px; }
             .hero-title { font-size: 1.5rem; }
             .ai-section { padding: 32px 24px; }
             .ai-title { font-size: 1.2rem; }
             .modal-stats { grid-template-columns: 1fr; }
-            .ai-logo-link { width: 80px; height: 80px; }
+            .ai-logo-link { width: 100px; height: 100px; }
         }
 
         @media print {
@@ -565,7 +579,7 @@
                     </div>
                 </div>
                 <div class="ai-grid">
-                    <!-- Qwen card with clickable logo (duplicado y centrado) -->
+                    <!-- Qwen card -->
                     <div class="ai-card">
                         <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a Qwen">
                             <img src="qw.png" alt="Qwen logo">
@@ -573,12 +587,12 @@
                         <h4>Qwen</h4>
                         <p>Modelo de lenguaje avanzado para razonamiento complejo, generación de código y análisis de arquitectura de software.</p>
                     </div>
-                    <!-- DeepSeek card with clickable logo (duplicado y centrado) -->
+                    <!-- DeepSeek card -->
                     <div class="ai-card">
                         <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a DeepSeek">
                             <img src="ds.png" alt="DeepSeek logo">
                         </a>
-                        <h4>DeepSeek</h4>
+                        <h4 class="deepseek-name">deepseek</h4>
                         <p>Optimización de algoritmos y resolución de problemas lógicos profundos con modelos de IA de razonamiento de última generación.</p>
                     </div>
                     <div class="ai-card">
@@ -598,27 +612,6 @@
         </div>
 
         <div class="bento">
-            <div class="bento-item large accent" data-tool="java">
-                <div>
-                    <div class="bento-icon"><i class="fab fa-java"></i></div>
-                    <h3 class="bento-title">Java Developer Jr</h3>
-                    <p class="bento-desc">Desarrollo backend con Programación Orientada a Objetos. Aplicaciones robustas con Spring Boot y APIs REST.</p>
-                </div>
-                <div>
-                    <div class="bento-meter">
-                        <div class="bento-meter-bar"><div class="bento-meter-fill" style="width: 100%"></div></div>
-                        <span class="bento-meter-value">100%</span>
-                    </div>
-                    <div class="bento-tags" style="margin-top: 12px;">
-                        <span class="bento-tag">POO</span>
-                        <span class="bento-tag">Spring Boot</span>
-                        <span class="bento-tag">REST API</span>
-                        <span class="bento-tag">Maven</span>
-                        <span class="bento-tag">Git</span>
-                    </div>
-                </div>
-            </div>
-
             <div class="bento-item" data-tool="sql">
                 <div class="bento-icon"><i class="fas fa-database"></i></div>
                 <h3 class="bento-title">SQL Databases</h3>
@@ -672,7 +665,7 @@
             </div>
         </div>
 
-        <!-- Lenguajes mencionados -->
+        <!-- Lenguajes mencionados (Java incluido aquí) -->
         <div class="langs-block">
             <h3 class="langs-title">Lenguajes &amp; tecnologías</h3>
             <div class="langs-grid">
@@ -851,14 +844,19 @@
                 <div class="contact-card-label">WhatsApp directo</div>
                 <div class="contact-card-value">+54 9 11 3892-7021</div>
             </a>
-            <a href="mailto:ric.medina@bue.edu.ar" class="contact-card">
+            <a href="mailto:ric.medina@bue.edu.ar" class="contact-card primary email-primary">
                 <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
                 <div class="contact-card-label">Email</div>
-                <div class="contact-card-value" style="text-transform: lowercase;">ric.medina@bue.edu.ar</div>
+                <div class="contact-card-value">ric.medina@bue.edu.ar</div>
+            </a>
+            <a href="https://meet.google.com/" target="_blank" class="contact-card">
+                <div class="contact-card-icon"><i class="fas fa-video"></i></div>
+                <div class="contact-card-label">Google Meet</div>
+                <div class="contact-card-value">Reuniones online</div>
             </a>
             <div class="contact-note">
                 <i class="fas fa-info-circle"></i>
-                La vía de comunicación es únicamente por estos medios: email o WhatsApp.
+                La vía de comunicación es únicamente por estos medios: email, WhatsApp o Google Meet.
             </div>
         </div>
 
@@ -986,7 +984,6 @@
 
         // ===== DATOS =====
         const toolData = {
-            java: { icon: "fab fa-java", title: "Java Developer Jr", level: "Intermedio", desc: "Desarrollo backend con POO. Aplicaciones robustas con Spring Boot y APIs REST.", statLevel: "100%", statExp: "2 años", statProjects: "+5", skills: ["POO", "Spring Boot", "REST APIs", "Maven", "Git", "MySQL", "JUnit"] },
             sql: { icon: "fas fa-database", title: "SQL Databases", level: "Avanzado", desc: "Diseño de esquemas, consultas complejas, optimización y normalización.", statLevel: "85%", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices"] },
             web: { icon: "fas fa-code", title: "Web Full Stack", level: "Avanzado", desc: "Desarrollo frontend/backend con stack diverso: Java, Python, PHP, JavaScript, CSS3.", statLevel: "80%", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs"] },
             multimedios: { icon: "fas fa-palette", title: "Producción Multimedia", level: "Experto", desc: "Dominio de Adobe Creative Suite y CorelDRAW para diseño, edición de video y postproducción.", statLevel: "90%", statExp: "15+ años", statProjects: "100+", skills: ["Photoshop", "Illustrator", "CorelDRAW", "Premiere Pro", "Diseño vectorial", "Postproducción"] },
