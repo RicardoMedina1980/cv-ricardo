@@ -49,7 +49,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* ===== EFECTO TORNASOLADO NEÓN EN MOVIMIENTO ===== */
         @keyframes neonIridescent {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -116,8 +115,7 @@
         }
         .nav-logo {
             font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1.1rem;
-            letter-spacing: 0.05em;
-            text-transform: uppercase; display: flex; align-items: center; gap: 12px;
+            letter-spacing: 0.05em; text-transform: uppercase; display: flex; align-items: center; gap: 12px;
         }
         .nav-logo-img {
             width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(0, 240, 255, 0.5);
@@ -203,10 +201,7 @@
             font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 3.8vw, 3rem); font-weight: 700; line-height: 1.1;
             letter-spacing: -0.01em; margin-bottom: 20px; position: relative; z-index: 2; text-transform: uppercase;
         }
-        .hero-title strong {
-            font-weight: 900;
-            display: inline-block;
-        }
+        .hero-title strong { font-weight: 900; display: inline-block; }
         .hero-title em { font-style: normal; font-weight: 400; color: var(--accent-2); font-family: 'JetBrains Mono', monospace; font-size: 0.7em; text-shadow: 0 0 20px rgba(255, 0, 229, 0.6); }
         .hero-desc { font-size: 1rem; color: var(--text-dim); max-width: 560px; margin-bottom: 28px; line-height: 1.7; position: relative; z-index: 2; }
         .hero-desc .highlight { color: var(--accent); font-weight: 600; text-shadow: 0 0 12px rgba(0, 240, 255, 0.4); }
@@ -253,6 +248,16 @@
         .ai-icon::after { content: ''; position: absolute; inset: -4px; border-radius: 20px; border: 1px solid rgba(180, 0, 255, 0.5); animation: aiIconRing 3s ease-in-out infinite; }
         @keyframes aiIconRing { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
         @keyframes aiIconFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+        
+        /* Cerebro latente animado */
+        @keyframes latentPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(180, 0, 255, 0.9)) drop-shadow(0 0 10px rgba(0, 255, 136, 0.5)); }
+        }
+        .ai-icon i.fa-brain {
+            animation: latentPulse 3s ease-in-out infinite;
+        }
+
         .ai-badge {
             display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; background: rgba(180, 0, 255, 0.15);
             border: 1px solid rgba(180, 0, 255, 0.4); border-radius: 100px; font-size: 0.68rem; font-weight: 700; color: var(--accent-3);
@@ -275,33 +280,25 @@
         }
         .ai-card h4 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; text-transform: uppercase; }
         .ai-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
-
-        /* Nombres Qwen y DeepSeek en Arial minúscula */
-        .ai-card h4.arial-name {
-            font-family: Arial, Helvetica, sans-serif;
-            text-transform: lowercase;
-            font-size: 1rem;
-            letter-spacing: 0.04em;
-        }
-
-        /* AI Logo Buttons — más grandes (140px) y centrados */
+        .ai-card h4.arial-name { font-family: Arial, Helvetica, sans-serif; text-transform: lowercase; font-size: 1rem; letter-spacing: 0.04em; }
         .ai-logo-link {
-            display: flex; align-items: center; justify-content: center;
-            width: 140px; height: 140px; border-radius: 20px; overflow: hidden;
-            border: 1px solid rgba(180, 0, 255, 0.3);
-            transition: var(--transition);
-            margin: 0 auto 18px auto;
-            position: relative;
-            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; width: 140px; height: 140px; border-radius: 20px; overflow: hidden;
+            border: 1px solid rgba(180, 0, 255, 0.3); transition: var(--transition); margin: 0 auto 18px auto; position: relative; cursor: pointer;
         }
-        .ai-logo-link:hover {
-            border-color: var(--accent);
-            box-shadow: 0 0 24px rgba(0, 240, 255, 0.4);
-            transform: scale(1.06);
+        .ai-logo-link:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 240, 255, 0.4); transform: scale(1.06); }
+        .ai-logo-link img, .ai-logo-link svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+        /* GitHub Octocat Neon */
+        .octocat-neon {
+            width: 80px;
+            height: 80px;
+            fill: #e8e8f0;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+            animation: octocatGlow 4s ease-in-out infinite;
         }
-        .ai-logo-link img {
-            width: 100%; height: 100%; object-fit: contain;
-            display: block;
+        @keyframes octocatGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 25px rgba(180, 0, 255, 0.9)) drop-shadow(0 0 15px rgba(0, 255, 136, 0.5)); transform: scale(1.05); }
         }
 
         .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(180px, auto); gap: 16px; }
@@ -330,12 +327,6 @@
         .bento-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; margin-bottom: 16px; }
         .bento-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
         .bento-tag { padding: 5px 11px; background: rgba(0, 240, 255, 0.06); border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 100px; font-size: 0.7rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
-        .bento-meter { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
-        .bento-meter-bar { flex: 1; height: 4px; background: rgba(255, 255, 255, 0.05); border-radius: 100px; overflow: hidden; position: relative; }
-        .bento-meter-fill { height: 100%; background: var(--gradient-1); border-radius: 100px; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; box-shadow: 0 0 10px rgba(0, 240, 255, 0.6); }
-        .bento-meter-fill::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: meterShine 2s infinite; }
-        @keyframes meterShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(200%); } }
-        .bento-meter-value { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); font-weight: 600; min-width: 40px; }
 
         .langs-block { margin-top: 28px; }
         .langs-title { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; }
@@ -377,13 +368,21 @@
         .tools-category { margin-bottom: 32px; }
         .tools-category:last-child { margin-bottom: 0; }
         .tools-category-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-        .tool-chip { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); cursor: pointer; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .tool-chip { 
+            display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: rgba(255, 255, 255, 0.02); 
+            border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); cursor: pointer; text-align: left;
+        }
         .tool-chip:hover { background: rgba(0, 240, 255, 0.05); border-color: var(--border-hover); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
-        .tool-chip-icon { width: 36px; height: 36px; border-radius: 10px; background: rgba(0, 240, 255, 0.08); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.1rem; flex-shrink: 0; border: 1px solid rgba(0, 240, 255, 0.15); }
+        .tool-chip-icon { 
+            width: 44px; height: 44px; border-radius: 10px; background: rgba(0, 240, 255, 0.08); 
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(0, 240, 255, 0.15); 
+        }
+        .tool-img { width: 28px; height: 28px; object-fit: contain; display: block; }
         .tool-chip-info { flex: 1; min-width: 0; }
-        .tool-chip-name { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
-        .tool-chip-level { font-size: 0.7rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; }
+        .tool-chip-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; color: var(--text); }
+        .tool-chip-level { font-size: 0.7rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; margin-bottom: 6px; }
+        .tool-chip-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
 
         .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .contact-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: var(--transition); text-decoration: none; color: var(--text); display: flex; flex-direction: column; gap: 14px; }
@@ -395,28 +394,14 @@
         .contact-card-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
         .contact-card.primary .contact-card-label { color: rgba(0, 0, 0, 0.7); }
         .contact-card-value { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 600; }
-
-        .contact-card.email-primary .contact-card-value {
-            font-family: Arial, Helvetica, sans-serif;
-            text-transform: lowercase;
-            font-size: 1rem;
-            letter-spacing: 0.02em;
-        }
+        .contact-card.email-primary .contact-card-value { font-family: Arial, Helvetica, sans-serif; text-transform: lowercase; font-size: 1rem; letter-spacing: 0.02em; }
 
         .contact-note {
-            grid-column: 1 / -1;
-            text-align: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            padding: 12px;
-            background: rgba(0, 240, 255, 0.04);
-            border: 1px solid rgba(0, 240, 255, 0.15);
-            border-radius: var(--radius-sm);
-            margin-top: 8px;
-            letter-spacing: 0.04em;
+            grid-column: 1 / -1; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--text-dim);
+            padding: 14px; background: rgba(255, 0, 229, 0.04); border: 1px solid rgba(255, 0, 229, 0.2); border-radius: var(--radius-sm);
+            margin-top: 8px; letter-spacing: 0.04em;
         }
-        .contact-note i { color: var(--accent); margin-right: 8px; }
+        .contact-note i { color: var(--accent-2); margin-right: 8px; }
 
         .footer { margin-top: 80px; padding: 32px 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; font-size: 0.85rem; color: var(--text-muted); }
         .footer-brand { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em; }
@@ -496,7 +481,6 @@
             .hero-title, .bento-title, .cert-title, .edu-title, .section-title, .modal-title { color: black !important; -webkit-text-fill-color: black !important; background: none !important; }
             .bento-desc, .cert-desc, .hero-desc, .section-subtitle, .edu-school, .ai-card p { color: #444 !important; }
             .bento-tag, .tool-chip, .modal-skill, .lang-chip { background: #f5f5f5 !important; color: #333 !important; border-color: #ddd !important; }
-            .bento-meter-fill { background: #333 !important; }
             .contact-card.primary { background: #f5f5f5 !important; color: black !important; }
             .ai-section { background: #fafafa !important; border: 2px solid #ddd !important; }
             .ai-logo-link { border: 1px solid #ddd !important; }
@@ -579,7 +563,8 @@
         <section id="ai">
             <div class="ai-section">
                 <div class="ai-header">
-                    <div class="ai-icon"><i class="fas fa-sparkles"></i></div>
+                    <!-- Cerebro latente -->
+                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
                     <div>
                         <div class="ai-badge">
                             <i class="fas fa-bolt"></i>
@@ -589,7 +574,6 @@
                     </div>
                 </div>
                 <div class="ai-grid">
-                    <!-- Qwen card -->
                     <div class="ai-card">
                         <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a Qwen">
                             <img src="qw.png" alt="Qwen logo">
@@ -597,7 +581,6 @@
                         <h4 class="arial-name">qwen</h4>
                         <p>Modelo de lenguaje avanzado para razonamiento complejo, generación de código y análisis de arquitectura de software.</p>
                     </div>
-                    <!-- DeepSeek card -->
                     <div class="ai-card">
                         <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a DeepSeek">
                             <img src="ds.png" alt="DeepSeek logo">
@@ -614,6 +597,39 @@
             </div>
         </section>
 
+        <!-- NUEVO APARTADO: GITHUB REPOSITORIOS -->
+        <section id="repos">
+            <div class="ai-section" style="border-color: rgba(255, 255, 255, 0.2); background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 240, 255, 0.05));">
+                <div class="ai-header">
+                    <div class="ai-icon" style="background: linear-gradient(135deg, #333, #555); box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);">
+                        <i class="fas fa-code-branch" style="animation: latentPulse 3s ease-in-out infinite;"></i>
+                    </div>
+                    <div>
+                        <div class="ai-badge" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: var(--text);">
+                            <i class="fas fa-folder-open"></i>
+                            Código Abierto
+                        </div>
+                        <h2 class="ai-title iridescent-text">Repositorios & <em>Producciones</em></h2>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 32px; position: relative; z-index: 2;">
+                    <a href="https://github.com/RicardoMedina1980/cv-ricardo/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" style="width: 130px; height: 130px; border-color: rgba(255,255,255,0.2); background: rgba(0,0,0,0.3);" title="Ver repositorio en GitHub">
+                        <!-- Logo del gatito de GitHub (Octocat) en SVG con efecto neón -->
+                        <svg class="octocat-neon" viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/>
+                        </svg>
+                    </a>
+                    <p style="color: var(--text-dim); margin-top: 20px; max-width: 550px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                        Explorá mis proyectos, código fuente y producciones públicas. 
+                        <br>Transparente, versionado y listo para revisar.
+                    </p>
+                    <a href="https://github.com/RicardoMedina1980/cv-ricardo/" target="_blank" class="nav-cta" style="margin-top: 24px; display: inline-flex; background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.3); color: var(--text);">
+                        <i class="fab fa-github"></i> Ver Repositorio Público
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <div class="section-header" id="skills">
             <div>
                 <h2 class="section-title iridescent-text">Habilidades <em>técnicas</em></h2>
@@ -626,20 +642,12 @@
                 <div class="bento-icon"><i class="fas fa-database"></i></div>
                 <h3 class="bento-title iridescent-text">SQL Databases</h3>
                 <p class="bento-desc">Diseño de esquemas, consultas complejas y optimización.</p>
-                <div class="bento-meter">
-                    <div class="bento-meter-bar"><div class="bento-meter-fill" style="width: 85%"></div></div>
-                    <span class="bento-meter-value">85%</span>
-                </div>
             </div>
 
             <div class="bento-item" data-tool="web">
                 <div class="bento-icon"><i class="fas fa-code"></i></div>
                 <h3 class="bento-title iridescent-text">Web Full Stack</h3>
                 <p class="bento-desc">JavaScript, Python, PHP, HTML5, CSS3 y Bootstrap.</p>
-                <div class="bento-meter">
-                    <div class="bento-meter-bar"><div class="bento-meter-fill" style="width: 80%"></div></div>
-                    <span class="bento-meter-value">80%</span>
-                </div>
             </div>
 
             <div class="bento-item wide" data-tool="multimedios">
@@ -648,17 +656,12 @@
                     <h3 class="bento-title iridescent-text">Producción Multimedia</h3>
                     <p class="bento-desc">Dominio experto de Adobe Creative Suite y CorelDRAW. Diseño, edición de video y postproducción integral.</p>
                 </div>
-                <div>
-                    <div class="bento-meter">
-                        <div class="bento-meter-bar"><div class="bento-meter-fill" style="width: 90%"></div></div>
-                        <span class="bento-meter-value">90%</span>
-                    </div>
-                    <div class="bento-tags" style="margin-top: 12px;">
-                        <span class="bento-tag">Photoshop</span>
-                        <span class="bento-tag">Illustrator</span>
-                        <span class="bento-tag">CorelDRAW</span>
-                        <span class="bento-tag">Premiere Pro</span>
-                    </div>
+                <div class="bento-tags" style="margin-top: 12px;">
+                    <span class="bento-tag">Photoshop</span>
+                    <span class="bento-tag">Illustrator</span>
+                    <span class="bento-tag">CorelDRAW</span>
+                    <span class="bento-tag">Premiere Pro</span>
+                    <span class="bento-tag">InDesign</span>
                 </div>
             </div>
 
@@ -744,7 +747,7 @@
         <div class="edu-grid">
             <div class="edu-card active">
                 <div class="edu-year">2024 — 2025</div>
-                <span class="edu-status"><span class="dot"></span> En curso · 95.83%</span>
+                <span class="edu-status"><span class="dot"></span> En curso · Tramo final</span>
                 <h3 class="edu-title iridescent-text">Tecnicatura Superior en Análisis de Sistemas</h3>
                 <p class="edu-school">Turno Noche</p>
             </div>
@@ -767,7 +770,7 @@
 
         <div class="section-header" id="tools">
             <div>
-                <h2 class="section-title iridescent-text">Herramientas <em>de trabajo</em></h2>
+                <h2 class="section-title iridescent-text">Herramientas de medios de edición y creación</h2>
             </div>
         </div>
 
@@ -776,24 +779,35 @@
                 <h3 class="tools-category-title iridescent-text">Adobe Creative Suite</h3>
                 <div class="tools-grid">
                     <div class="tool-chip" data-tool="photoshop">
-                        <div class="tool-chip-icon"><i class="fab fa-adobe"></i></div>
+                        <div class="tool-chip-icon"><img src="ps.png" alt="Photoshop" class="tool-img"></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">Photoshop</div>
-                            <div class="tool-chip-level">Avanzado</div>
+                            <div class="tool-chip-name">Adobe Photoshop</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Edición y retoque fotográfico profesional, composición de imágenes y diseño de interfaces.</div>
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="illustrator">
-                        <div class="tool-chip-icon"><i class="fab fa-adobe"></i></div>
+                        <div class="tool-chip-icon"><img src="ai.png" alt="Illustrator" class="tool-img"></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">Illustrator</div>
-                            <div class="tool-chip-level">Experto</div>
+                            <div class="tool-chip-name">Adobe Illustrator</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Creación de gráficos vectoriales, logotipos, ilustraciones y tipografía escalable.</div>
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="premiere">
-                        <div class="tool-chip-icon"><i class="fas fa-video"></i></div>
+                        <div class="tool-chip-icon"><img src="pr.png" alt="Premiere Pro" class="tool-img"></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">Premiere Pro</div>
-                            <div class="tool-chip-level">Intermedio</div>
+                            <div class="tool-chip-name">Adobe Premiere Pro</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Edición de video profesional, montaje, corrección de color y postproducción audiovisual.</div>
+                        </div>
+                    </div>
+                    <div class="tool-chip" data-tool="indesign">
+                        <div class="tool-chip-icon"><img src="id.png" alt="InDesign" class="tool-img"></div>
+                        <div class="tool-chip-info">
+                            <div class="tool-chip-name">Adobe InDesign</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Maquetación editorial, diseño de publicaciones, revistas, libros y material impreso multipágina.</div>
                         </div>
                     </div>
                 </div>
@@ -803,10 +817,11 @@
                 <h3 class="tools-category-title iridescent-text">Diseño vectorial</h3>
                 <div class="tools-grid">
                     <div class="tool-chip" data-tool="coreldraw">
-                        <div class="tool-chip-icon"><i class="fas fa-draw-polygon"></i></div>
+                        <div class="tool-chip-icon"><img src="cd.png" alt="CorelDRAW" class="tool-img"></div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">CorelDRAW</div>
-                            <div class="tool-chip-level">Experto</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Diseño vectorial, ilustración técnica, maquetación y preparación de archivos para impresión profesional.</div>
                         </div>
                     </div>
                 </div>
@@ -818,30 +833,33 @@
                     <div class="tool-chip" data-tool="word">
                         <div class="tool-chip-icon"><i class="fas fa-file-word"></i></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">Word</div>
-                            <div class="tool-chip-level">Experto</div>
+                            <div class="tool-chip-name">Microsoft Word</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Procesamiento de texto profesional, formatos avanzados y documentos complejos.</div>
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="excel">
                         <div class="tool-chip-icon"><i class="fas fa-file-excel"></i></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">Excel</div>
-                            <div class="tool-chip-level">Avanzado</div>
+                            <div class="tool-chip-name">Microsoft Excel</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Hojas de cálculo, tablas dinámicas, fórmulas complejas y macros.</div>
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="powerpoint">
                         <div class="tool-chip-icon"><i class="fas fa-file-powerpoint"></i></div>
                         <div class="tool-chip-info">
-                            <div class="tool-chip-name">PowerPoint</div>
-                            <div class="tool-chip-level">Avanzado</div>
+                            <div class="tool-chip-name">Microsoft PowerPoint</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Presentaciones profesionales con animaciones, transiciones y multimedia.</div>
                         </div>
                     </div>
-                    <!-- Microsoft Visio agregado -->
                     <div class="tool-chip" data-tool="visio">
                         <div class="tool-chip-icon"><i class="fas fa-project-diagram"></i></div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Microsoft Visio</div>
-                            <div class="tool-chip-level">Avanzado · Redes, diagramas, cuadros, estadísticas</div>
+                            <div class="tool-chip-level">Conocimientos avanzados</div>
+                            <div class="tool-chip-desc">Redes, diagramas, cuadros, estadísticas y modelado de procesos.</div>
                         </div>
                     </div>
                 </div>
@@ -873,7 +891,7 @@
             </a>
             <div class="contact-note">
                 <i class="fas fa-info-circle"></i>
-                La vía de comunicación es únicamente por estos medios: email, WhatsApp o Google Meet.
+                Por medidas de seguridad no se aceptan llamadas directas. Solo WhatsApp y/o e-mail.
             </div>
         </div>
 
@@ -1001,17 +1019,18 @@
 
         // ===== DATOS =====
         const toolData = {
-            sql: { icon: "fas fa-database", title: "SQL Databases", level: "Avanzado", desc: "Diseño de esquemas, consultas complejas, optimización y normalización.", statLevel: "85%", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices"] },
-            web: { icon: "fas fa-code", title: "Web Full Stack", level: "Avanzado", desc: "Desarrollo frontend/backend con stack diverso: Java, Python, PHP, JavaScript, CSS3.", statLevel: "80%", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs"] },
-            multimedios: { icon: "fas fa-palette", title: "Producción Multimedia", level: "Experto", desc: "Dominio de Adobe Creative Suite y CorelDRAW para diseño, edición de video y postproducción.", statLevel: "90%", statExp: "15+ años", statProjects: "100+", skills: ["Photoshop", "Illustrator", "CorelDRAW", "Premiere Pro", "Diseño vectorial", "Postproducción"] },
-            photoshop: { icon: "fab fa-adobe", title: "Adobe Photoshop", level: "Avanzado", desc: "Edición y retoque fotográfico profesional, diseño de interfaces.", statLevel: "Avanzado", statExp: "10+ años", statProjects: "50+", skills: ["Retoque", "Composición", "Máscaras", "Corrección de color"] },
-            illustrator: { icon: "fab fa-adobe", title: "Adobe Illustrator", level: "Experto", desc: "Diseño vectorial profesional, logotipos e ilustraciones escalables.", statLevel: "Experto", statExp: "8+ años", statProjects: "30+", skills: ["Vectorial", "Logotipos", "Tipografía", "Ilustración"] },
-            coreldraw: { icon: "fas fa-draw-polygon", title: "CorelDRAW", level: "Experto", desc: "Diseño vectorial, maquetación editorial e impresión profesional.", statLevel: "Experto", statExp: "12+ años", statProjects: "40+", skills: ["Vectorial", "Editorial", "Pre-impresión", "Packaging"] },
-            premiere: { icon: "fas fa-video", title: "Premiere Pro", level: "Intermedio", desc: "Edición de video, montaje y postproducción audiovisual.", statLevel: "Intermedio", statExp: "5 años", statProjects: "20+", skills: ["Montaje", "Color", "Postproducción"] },
-            word: { icon: "fas fa-file-word", title: "Microsoft Word", level: "Experto", desc: "Procesamiento de texto profesional y documentos complejos.", statLevel: "Experto", statExp: "20+ años", statProjects: "100+", skills: ["Formato", "Plantillas", "Índices"] },
-            excel: { icon: "fas fa-file-excel", title: "Microsoft Excel", level: "Avanzado", desc: "Hojas de cálculo avanzadas, tablas dinámicas y macros.", statLevel: "Avanzado", statExp: "15+ años", statProjects: "50+", skills: ["Fórmulas", "Tablas dinámicas", "Macros VBA"] },
-            powerpoint: { icon: "fas fa-file-powerpoint", title: "Microsoft PowerPoint", level: "Avanzado", desc: "Presentaciones profesionales con animaciones y multimedia.", statLevel: "Avanzado", statExp: "10+ años", statProjects: "30+", skills: ["Presentaciones", "Animaciones", "Storytelling"] },
-            visio: { icon: "fas fa-project-diagram", title: "Microsoft Visio", level: "Avanzado", desc: "Redes, diagramas, cuadros y estadísticas. Diagramación profesional y modelado de procesos.", statLevel: "Avanzado", statExp: "5+ años", statProjects: "40+", skills: ["Redes", "Diagramas", "Cuadros", "Estadísticas", "Modelado de procesos", "Organigramas"] }
+            sql: { icon: "fas fa-database", title: "SQL Databases", level: "Conocimientos avanzados", desc: "Diseño de esquemas, consultas complejas, optimización y normalización.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices"] },
+            web: { icon: "fas fa-code", title: "Web Full Stack", level: "Conocimientos avanzados", desc: "Desarrollo frontend/backend con stack diverso: Java, Python, PHP, JavaScript, CSS3.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs"] },
+            multimedios: { icon: "fas fa-palette", title: "Producción Multimedia", level: "Conocimientos avanzados", desc: "Dominio de Adobe Creative Suite y CorelDRAW para diseño, edición de video y postproducción.", statLevel: "Conocimientos avanzados", statExp: "15+ años", statProjects: "100+", skills: ["Photoshop", "Illustrator", "CorelDRAW", "Premiere Pro", "InDesign", "Diseño vectorial", "Postproducción"] },
+            photoshop: { icon: "fas fa-image", title: "Adobe Photoshop", level: "Conocimientos avanzados", desc: "Edición y retoque fotográfico profesional, composición de imágenes y diseño de interfaces.", statLevel: "Conocimientos avanzados", statExp: "10+ años", statProjects: "50+", skills: ["Retoque", "Composición", "Máscaras", "Corrección de color"] },
+            illustrator: { icon: "fas fa-pen-nib", title: "Adobe Illustrator", level: "Conocimientos avanzados", desc: "Creación de gráficos vectoriales, logotipos, ilustraciones y tipografía escalable.", statLevel: "Conocimientos avanzados", statExp: "8+ años", statProjects: "30+", skills: ["Vectorial", "Logotipos", "Tipografía", "Ilustración"] },
+            indesign: { icon: "fas fa-book-open", title: "Adobe InDesign", level: "Conocimientos avanzados", desc: "Maquetación editorial, diseño de publicaciones, revistas, libros y material impreso multipágina.", statLevel: "Conocimientos avanzados", statExp: "5+ años", statProjects: "20+", skills: ["Maquetación", "Editorial", "Pre-impresión", "PDF interactivo"] },
+            coreldraw: { icon: "fas fa-draw-polygon", title: "CorelDRAW", level: "Conocimientos avanzados", desc: "Diseño vectorial, ilustración técnica, maquetación y preparación de archivos para impresión profesional.", statLevel: "Conocimientos avanzados", statExp: "12+ años", statProjects: "40+", skills: ["Vectorial", "Editorial", "Pre-impresión", "Packaging"] },
+            premiere: { icon: "fas fa-video", title: "Adobe Premiere Pro", level: "Conocimientos avanzados", desc: "Edición de video profesional, montaje, corrección de color y postproducción audiovisual.", statLevel: "Conocimientos avanzados", statExp: "5 años", statProjects: "20+", skills: ["Montaje", "Color", "Postproducción", "Audio"] },
+            word: { icon: "fas fa-file-word", title: "Microsoft Word", level: "Conocimientos avanzados", desc: "Procesamiento de texto profesional, formatos avanzados y documentos complejos.", statLevel: "Conocimientos avanzados", statExp: "20+ años", statProjects: "100+", skills: ["Formato", "Plantillas", "Índices"] },
+            excel: { icon: "fas fa-file-excel", title: "Microsoft Excel", level: "Conocimientos avanzados", desc: "Hojas de cálculo, tablas dinámicas, fórmulas complejas y macros.", statLevel: "Conocimientos avanzados", statExp: "15+ años", statProjects: "50+", skills: ["Fórmulas", "Tablas dinámicas", "Macros VBA"] },
+            powerpoint: { icon: "fas fa-file-powerpoint", title: "Microsoft PowerPoint", level: "Conocimientos avanzados", desc: "Presentaciones profesionales con animaciones, transiciones y multimedia.", statLevel: "Conocimientos avanzados", statExp: "10+ años", statProjects: "30+", skills: ["Presentaciones", "Animaciones", "Storytelling"] },
+            visio: { icon: "fas fa-project-diagram", title: "Microsoft Visio", level: "Conocimientos avanzados", desc: "Redes, diagramas, cuadros, estadísticas y modelado de procesos.", statLevel: "Conocimientos avanzados", statExp: "5+ años", statProjects: "40+", skills: ["Redes", "Diagramas", "Cuadros", "Estadísticas", "Modelado de procesos", "Organigramas"] }
         };
 
         const softData = {
@@ -1077,20 +1096,13 @@
             setTimeout(() => n.remove(), 3000);
         }
 
-        setTimeout(() => {
-            document.querySelectorAll('.bento-meter-fill').forEach(el => {
-                const width = el.style.width; el.style.width = '0';
-                setTimeout(() => { el.style.width = width; }, 100);
-            });
-        }, 300);
-
         // ===== TEXT-TO-SPEECH (75% speed + real-time highlight) =====
         (function() {
             const ttsBtn = document.getElementById('ttsBtn');
             const heroDesc = document.getElementById('heroDescText');
             if (!ttsBtn || !heroDesc) return;
 
-            const textToSpeak = "Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida, con 95.83 por ciento de la carrera avanzada, con experiencia real en Java, Spring Boot y más de 15 años en producción multimedia profesional. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
+            const textToSpeak = "Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida, con la carrera en tramo final, con experiencia real en Java, Spring Boot y más de 15 años en producción multimedia profesional. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
             
             const words = textToSpeak.split(' ');
             heroDesc.innerHTML = words.map((w, i) => `<span class="tts-word" data-i="${i}">${w} </span>`).join('');
