@@ -249,7 +249,6 @@
         @keyframes aiIconRing { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
         @keyframes aiIconFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
         
-        /* Cerebro de IA con neuronas activas */
         .ai-brain-svg {
             width: 48px;
             height: 48px;
@@ -265,7 +264,7 @@
         }
         @keyframes neuronActive {
             0%, 100% { r: 1.5; opacity: 0.5; }
-            50% { r: 3.5; opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+            50% { r: 3.5; opacity: 1; }
         }
 
         .ai-badge {
@@ -384,30 +383,31 @@
         }
         .tool-chip:hover { background: rgba(0, 240, 255, 0.05); border-color: var(--border-hover); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
         .tool-chip-icon { 
-            width: 64px; 
-            height: 64px; 
+            width: 68px; 
+            height: 68px; 
             border-radius: 14px; 
             background: rgba(0, 240, 255, 0.08); 
             display: flex; 
             align-items: center; 
             justify-content: center; 
             flex-shrink: 0; 
-            border: 1px solid rgba(0, 240, 255, 0.15); 
-        }
-        .tool-img { 
-            width: 45px; 
-            height: 45px; 
-            object-fit: contain; 
-            display: block; 
-        }
-        .tool-chip-icon i {
-            font-size: 2.2rem;
-            color: var(--accent);
+            border: 1px solid rgba(0, 240, 255, 0.15);
             transition: var(--transition);
         }
-        .tool-chip:hover .tool-chip-icon i {
-            color: #fff;
-            filter: drop-shadow(0 0 8px var(--accent));
+        .tool-chip:hover .tool-chip-icon {
+            background: rgba(0, 240, 255, 0.15);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+            transform: scale(1.05);
+        }
+        .tool-svg { 
+            width: 52px; 
+            height: 52px; 
+            display: block; 
+            transition: var(--transition);
+        }
+        .tool-chip:hover .tool-svg {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
+            transform: scale(1.08);
         }
         .tool-chip-info { flex: 1; min-width: 0; }
         .tool-chip-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; color: var(--text); }
@@ -593,7 +593,6 @@
         <section id="ai">
             <div class="ai-section">
                 <div class="ai-header">
-                    <!-- Cerebro de IA con neuronas activas (SVG personalizado) -->
                     <div class="ai-icon">
                         <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="ai-brain-svg">
                             <path d="M24 6C16 6 10 12 10 20C10 26 13 31 17 34V42H22V34C23 34.5 24 34.5 24 34.5C24 34.5 25 34.5 26 34V42H31V34C35 31 38 26 38 20C38 12 32 6 24 6Z" stroke="url(#brainGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -824,9 +823,13 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Adobe Creative Suite</h3>
                 <div class="tools-grid">
+                    <!-- PHOTOSHOP -->
                     <div class="tool-chip" data-tool="photoshop">
                         <div class="tool-chip-icon">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/128px-Adobe_Photoshop_CC_icon.svg.png" alt="Adobe Photoshop" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#001E36"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#31A8FF" text-anchor="middle">Ps</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Photoshop</div>
@@ -834,9 +837,13 @@
                             <div class="tool-chip-desc">Edición y retoque fotográfico profesional, composición de imágenes y diseño de interfaces.</div>
                         </div>
                     </div>
+                    <!-- ILLUSTRATOR -->
                     <div class="tool-chip" data-tool="illustrator">
                         <div class="tool-chip-icon">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/128px-Adobe_Illustrator_CC_icon.svg.png" alt="Adobe Illustrator" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#330000"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FF9A00" text-anchor="middle">Ai</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Illustrator</div>
@@ -844,9 +851,13 @@
                             <div class="tool-chip-desc">Creación de gráficos vectoriales, logotipos, ilustraciones y tipografía escalable.</div>
                         </div>
                     </div>
+                    <!-- PREMIERE PRO -->
                     <div class="tool-chip" data-tool="premiere">
                         <div class="tool-chip-icon">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Adobe_Premiere_Pro_CC_icon.svg/128px-Adobe_Premiere_Pro_CC_icon.svg.png" alt="Adobe Premiere Pro" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#00005B"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#9999FF" text-anchor="middle">Pr</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Premiere Pro</div>
@@ -854,9 +865,13 @@
                             <div class="tool-chip-desc">Edición de video profesional, montaje, corrección de color y postproducción audiovisual.</div>
                         </div>
                     </div>
+                    <!-- INDESIGN -->
                     <div class="tool-chip" data-tool="indesign">
                         <div class="tool-chip-icon">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Adobe_InDesign_CC_icon.svg/128px-Adobe_InDesign_CC_icon.svg.png" alt="Adobe InDesign" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#49021F"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FF3366" text-anchor="middle">Id</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe InDesign</div>
@@ -870,9 +885,14 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Diseño vectorial</h3>
                 <div class="tools-grid">
+                    <!-- CORELDRAW -->
                     <div class="tool-chip" data-tool="coreldraw">
                         <div class="tool-chip-icon">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/CorelDRAW_Logo.svg/128px-CorelDRAW_Logo.svg.png" alt="CorelDRAW" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#111"/>
+                                <circle cx="26" cy="30" r="14" fill="none" stroke="#00A4EF" stroke-width="3"/>
+                                <path d="M38 18 L46 30 L38 42" fill="none" stroke="#F7B500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">CorelDRAW</div>
@@ -886,32 +906,73 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Productividad</h3>
                 <div class="tools-grid">
+                    <!-- WORD -->
                     <div class="tool-chip" data-tool="word">
-                        <div class="tool-chip-icon"><i class="fas fa-file-word"></i></div>
+                        <div class="tool-chip-icon">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#185ABD"/>
+                                <rect x="8" y="12" width="44" height="36" rx="3" fill="#2B7CD9"/>
+                                <rect x="12" y="18" width="20" height="2" fill="#fff" opacity="0.8"/>
+                                <rect x="12" y="24" width="36" height="2" fill="#fff" opacity="0.6"/>
+                                <rect x="12" y="30" width="36" height="2" fill="#fff" opacity="0.6"/>
+                                <rect x="12" y="36" width="28" height="2" fill="#fff" opacity="0.6"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">W</text>
+                            </svg>
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Microsoft Word</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
                             <div class="tool-chip-desc">Procesamiento de texto profesional, formatos avanzados y documentos complejos.</div>
                         </div>
                     </div>
+                    <!-- EXCEL -->
                     <div class="tool-chip" data-tool="excel">
-                        <div class="tool-chip-icon"><i class="fas fa-file-excel"></i></div>
+                        <div class="tool-chip-icon">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#107C41"/>
+                                <rect x="8" y="12" width="44" height="36" rx="3" fill="#21A366"/>
+                                <line x1="22" y1="12" x2="22" y2="48" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="34" y1="12" x2="34" y2="48" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="8" y1="24" x2="52" y2="24" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <line x1="8" y1="36" x2="52" y2="36" stroke="#fff" stroke-width="1" opacity="0.5"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">X</text>
+                            </svg>
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Microsoft Excel</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
                             <div class="tool-chip-desc">Hojas de cálculo, tablas dinámicas, fórmulas complejas y macros.</div>
                         </div>
                     </div>
+                    <!-- POWERPOINT -->
                     <div class="tool-chip" data-tool="powerpoint">
-                        <div class="tool-chip-icon"><i class="fas fa-file-powerpoint"></i></div>
+                        <div class="tool-chip-icon">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#C43E1C"/>
+                                <rect x="8" y="12" width="44" height="36" rx="3" fill="#D24726"/>
+                                <rect x="14" y="18" width="32" height="20" rx="2" fill="#fff" opacity="0.9"/>
+                                <text x="30" y="46" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">PPT</text>
+                            </svg>
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Microsoft PowerPoint</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
                             <div class="tool-chip-desc">Presentaciones profesionales con animaciones, transiciones y multimedia.</div>
                         </div>
                     </div>
+                    <!-- VISIO -->
                     <div class="tool-chip" data-tool="visio">
-                        <div class="tool-chip-icon"><i class="fas fa-project-diagram"></i></div>
+                        <div class="tool-chip-icon">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#3955A3"/>
+                                <rect x="10" y="18" width="14" height="10" rx="2" fill="#fff" opacity="0.9"/>
+                                <rect x="36" y="18" width="14" height="10" rx="2" fill="#fff" opacity="0.9"/>
+                                <rect x="23" y="34" width="14" height="10" rx="2" fill="#fff" opacity="0.9"/>
+                                <line x1="17" y1="28" x2="30" y2="34" stroke="#fff" stroke-width="1.5"/>
+                                <line x1="43" y1="28" x2="30" y2="34" stroke="#fff" stroke-width="1.5"/>
+                                <text x="30" y="52" font-family="Arial, sans-serif" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">VISIO</text>
+                            </svg>
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Microsoft Visio</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
@@ -989,7 +1050,6 @@
     </div>
 
     <script>
-        // ===== PARTICLE CANVAS =====
         (function() {
             const canvas = document.getElementById('particles');
             const ctx = canvas.getContext('2d');
@@ -1047,7 +1107,6 @@
             draw();
         })();
 
-        // ===== SOUND (WEB AUDIO) =====
         let audioCtx = null;
         function playSound(freq, type, duration, volume = 0.06) {
             try {
@@ -1073,7 +1132,6 @@
             });
         });
 
-        // ===== DATOS =====
         const toolData = {
             sql: { icon: "fas fa-database", title: "SQL Databases", level: "Conocimientos avanzados", desc: "Diseño de esquemas, consultas complejas, optimización y normalización.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices"] },
             web: { icon: "fas fa-code", title: "Web Full Stack", level: "Conocimientos avanzados", desc: "Desarrollo frontend/backend con stack diverso: Java, Python, PHP, JavaScript, CSS3.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs"] },
@@ -1094,7 +1152,6 @@
             resolucion: { icon: "fas fa-puzzle-piece", title: "Resolución de problemas", level: "Desarrollada", desc: "Enfoque analítico y sistemático para resolver problemas complejos.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Pensamiento analítico", "Lógica", "Creatividad"] }
         };
 
-        // ===== MODAL =====
         const modal = document.getElementById('modal');
         const modalClose = document.getElementById('modalClose');
 
@@ -1152,7 +1209,6 @@
             setTimeout(() => n.remove(), 3000);
         }
 
-        // ===== TEXT-TO-SPEECH (75% speed + real-time highlight) =====
         (function() {
             const ttsBtn = document.getElementById('ttsBtn');
             const heroDesc = document.getElementById('heroDescText');
