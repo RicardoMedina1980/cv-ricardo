@@ -242,20 +242,30 @@
         .ai-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; position: relative; z-index: 2; }
         .ai-icon {
             width: 64px; height: 64px; border-radius: 16px; background: var(--gradient-ai); display: flex; align-items: center;
-            justify-content: center; font-size: 1.8rem; color: white; box-shadow: 0 0 30px rgba(180, 0, 255, 0.5);
-            animation: aiIconFloat 4s ease-in-out infinite; position: relative;
+            justify-content: center; box-shadow: 0 0 30px rgba(180, 0, 255, 0.5);
+            animation: aiIconFloat 4s ease-in-out infinite; position: relative; overflow: visible;
         }
         .ai-icon::after { content: ''; position: absolute; inset: -4px; border-radius: 20px; border: 1px solid rgba(180, 0, 255, 0.5); animation: aiIconRing 3s ease-in-out infinite; }
         @keyframes aiIconRing { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
         @keyframes aiIconFloat { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
         
-        /* Cerebro latente animado */
-        @keyframes latentPulse {
-            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6)); }
-            50% { transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(180, 0, 255, 0.9)) drop-shadow(0 0 10px rgba(0, 255, 136, 0.5)); }
+        /* Cerebro de IA con neuronas activas */
+        .ai-brain-svg {
+            width: 48px;
+            height: 48px;
+            filter: drop-shadow(0 0 8px rgba(255, 0, 229, 0.6));
+            animation: brainFloat 4s ease-in-out infinite;
         }
-        .ai-icon i.fa-brain {
-            animation: latentPulse 3s ease-in-out infinite;
+        @keyframes brainFloat {
+            0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 8px rgba(255, 0, 229, 0.6)); }
+            50% { transform: translateY(-4px) scale(1.05); filter: drop-shadow(0 0 16px rgba(0, 240, 255, 0.8)); }
+        }
+        .neuron-pulse {
+            animation: neuronActive 2s infinite ease-in-out;
+        }
+        @keyframes neuronActive {
+            0%, 100% { r: 1.5; opacity: 0.5; }
+            50% { r: 3.5; opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
         }
 
         .ai-badge {
@@ -288,7 +298,6 @@
         .ai-logo-link:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 240, 255, 0.4); transform: scale(1.06); }
         .ai-logo-link img, .ai-logo-link svg { width: 100%; height: 100%; object-fit: contain; display: block; }
 
-        /* GitHub Octocat Neon */
         .octocat-neon {
             width: 80px;
             height: 80px;
@@ -368,17 +377,38 @@
         .tools-category { margin-bottom: 32px; }
         .tools-category:last-child { margin-bottom: 0; }
         .tools-category-title { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
         .tool-chip { 
-            display: flex; align-items: flex-start; gap: 14px; padding: 16px; background: rgba(255, 255, 255, 0.02); 
+            display: flex; align-items: flex-start; gap: 16px; padding: 18px; background: rgba(255, 255, 255, 0.02); 
             border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--transition); cursor: pointer; text-align: left;
         }
         .tool-chip:hover { background: rgba(0, 240, 255, 0.05); border-color: var(--border-hover); transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 240, 255, 0.1); }
         .tool-chip-icon { 
-            width: 44px; height: 44px; border-radius: 10px; background: rgba(0, 240, 255, 0.08); 
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid rgba(0, 240, 255, 0.15); 
+            width: 64px; 
+            height: 64px; 
+            border-radius: 14px; 
+            background: rgba(0, 240, 255, 0.08); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-shrink: 0; 
+            border: 1px solid rgba(0, 240, 255, 0.15); 
         }
-        .tool-img { width: 28px; height: 28px; object-fit: contain; display: block; }
+        .tool-img { 
+            width: 45px; 
+            height: 45px; 
+            object-fit: contain; 
+            display: block; 
+        }
+        .tool-chip-icon i {
+            font-size: 2.2rem;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+        .tool-chip:hover .tool-chip-icon i {
+            color: #fff;
+            filter: drop-shadow(0 0 8px var(--accent));
+        }
         .tool-chip-info { flex: 1; min-width: 0; }
         .tool-chip-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; color: var(--text); }
         .tool-chip-level { font-size: 0.7rem; color: var(--accent); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.03em; margin-bottom: 6px; }
@@ -563,8 +593,26 @@
         <section id="ai">
             <div class="ai-section">
                 <div class="ai-header">
-                    <!-- Cerebro latente -->
-                    <div class="ai-icon"><i class="fas fa-brain"></i></div>
+                    <!-- Cerebro de IA con neuronas activas (SVG personalizado) -->
+                    <div class="ai-icon">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="ai-brain-svg">
+                            <path d="M24 6C16 6 10 12 10 20C10 26 13 31 17 34V42H22V34C23 34.5 24 34.5 24 34.5C24 34.5 25 34.5 26 34V42H31V34C35 31 38 26 38 20C38 12 32 6 24 6Z" stroke="url(#brainGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M24 6V34.5" stroke="url(#brainGrad)" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <path d="M14 18H34" stroke="url(#brainGrad)" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <path d="M13 26H35" stroke="url(#brainGrad)" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <circle cx="18" cy="18" r="2.5" fill="#ff00e5" class="neuron-pulse"/>
+                            <circle cx="30" cy="18" r="2.5" fill="#00f0ff" class="neuron-pulse" style="animation-delay: 0.4s"/>
+                            <circle cx="24" cy="26" r="2.5" fill="#00ff88" class="neuron-pulse" style="animation-delay: 0.8s"/>
+                            <circle cx="16" cy="26" r="1.5" fill="#b400ff" class="neuron-pulse" style="animation-delay: 1.2s"/>
+                            <circle cx="32" cy="26" r="1.5" fill="#ffaa00" class="neuron-pulse" style="animation-delay: 1.6s"/>
+                            <defs>
+                                <linearGradient id="brainGrad" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#ff00e5"/>
+                                    <stop offset="1" stop-color="#00f0ff"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
                     <div>
                         <div class="ai-badge">
                             <i class="fas fa-bolt"></i>
@@ -597,12 +645,11 @@
             </div>
         </section>
 
-        <!-- NUEVO APARTADO: GITHUB REPOSITORIOS -->
         <section id="repos">
             <div class="ai-section" style="border-color: rgba(255, 255, 255, 0.2); background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 240, 255, 0.05));">
                 <div class="ai-header">
                     <div class="ai-icon" style="background: linear-gradient(135deg, #333, #555); box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);">
-                        <i class="fas fa-code-branch" style="animation: latentPulse 3s ease-in-out infinite;"></i>
+                        <i class="fas fa-code-branch" style="animation: latentPulse 3s ease-in-out infinite; font-size: 1.8rem; color: #fff;"></i>
                     </div>
                     <div>
                         <div class="ai-badge" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); color: var(--text);">
@@ -614,7 +661,6 @@
                 </div>
                 <div style="text-align: center; margin-top: 32px; position: relative; z-index: 2;">
                     <a href="https://github.com/RicardoMedina1980/cv-ricardo/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" style="width: 130px; height: 130px; border-color: rgba(255,255,255,0.2); background: rgba(0,0,0,0.3);" title="Ver repositorio en GitHub">
-                        <!-- Logo del gatito de GitHub (Octocat) en SVG con efecto neón -->
                         <svg class="octocat-neon" viewBox="0 0 98 96" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"/>
                         </svg>
@@ -779,7 +825,9 @@
                 <h3 class="tools-category-title iridescent-text">Adobe Creative Suite</h3>
                 <div class="tools-grid">
                     <div class="tool-chip" data-tool="photoshop">
-                        <div class="tool-chip-icon"><img src="ps.png" alt="Photoshop" class="tool-img"></div>
+                        <div class="tool-chip-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Adobe_Photoshop_CC_icon.svg/128px-Adobe_Photoshop_CC_icon.svg.png" alt="Adobe Photoshop" class="tool-img">
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Photoshop</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
@@ -787,7 +835,9 @@
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="illustrator">
-                        <div class="tool-chip-icon"><img src="ai.png" alt="Illustrator" class="tool-img"></div>
+                        <div class="tool-chip-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Adobe_Illustrator_CC_icon.svg/128px-Adobe_Illustrator_CC_icon.svg.png" alt="Adobe Illustrator" class="tool-img">
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Illustrator</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
@@ -795,7 +845,9 @@
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="premiere">
-                        <div class="tool-chip-icon"><img src="pr.png" alt="Premiere Pro" class="tool-img"></div>
+                        <div class="tool-chip-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Adobe_Premiere_Pro_CC_icon.svg/128px-Adobe_Premiere_Pro_CC_icon.svg.png" alt="Adobe Premiere Pro" class="tool-img">
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Premiere Pro</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
@@ -803,7 +855,9 @@
                         </div>
                     </div>
                     <div class="tool-chip" data-tool="indesign">
-                        <div class="tool-chip-icon"><img src="id.png" alt="InDesign" class="tool-img"></div>
+                        <div class="tool-chip-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Adobe_InDesign_CC_icon.svg/128px-Adobe_InDesign_CC_icon.svg.png" alt="Adobe InDesign" class="tool-img">
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe InDesign</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
@@ -817,7 +871,9 @@
                 <h3 class="tools-category-title iridescent-text">Diseño vectorial</h3>
                 <div class="tools-grid">
                     <div class="tool-chip" data-tool="coreldraw">
-                        <div class="tool-chip-icon"><img src="cd.png" alt="CorelDRAW" class="tool-img"></div>
+                        <div class="tool-chip-icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/CorelDRAW_Logo.svg/128px-CorelDRAW_Logo.svg.png" alt="CorelDRAW" class="tool-img">
+                        </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">CorelDRAW</div>
                             <div class="tool-chip-level">Conocimientos avanzados</div>
