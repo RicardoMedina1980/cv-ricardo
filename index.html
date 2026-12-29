@@ -393,19 +393,21 @@
             flex-shrink: 0; 
             border: 1px solid rgba(0, 240, 255, 0.15);
             transition: var(--transition);
+            overflow: hidden;
         }
         .tool-chip:hover .tool-chip-icon {
             background: rgba(0, 240, 255, 0.15);
             box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
             transform: scale(1.05);
         }
-        .tool-svg { 
+        .tool-svg, .tool-img { 
             width: 52px; 
             height: 52px; 
             display: block; 
             transition: var(--transition);
+            object-fit: contain;
         }
-        .tool-chip:hover .tool-svg {
+        .tool-chip:hover .tool-svg, .tool-chip:hover .tool-img {
             filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
             transform: scale(1.08);
         }
@@ -900,14 +902,10 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Diseño vectorial</h3>
                 <div class="tools-grid">
-                    <!-- CORELDRAW -->
+                    <!-- CORELDRAW con imagen local cd.png -->
                     <div class="tool-chip" data-tool="coreldraw">
                         <div class="tool-chip-icon">
-                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                                <rect width="60" height="60" rx="10" fill="#111"/>
-                                <circle cx="26" cy="30" r="14" fill="none" stroke="#00A4EF" stroke-width="3"/>
-                                <path d="M38 18 L46 30 L38 42" fill="none" stroke="#F7B500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
+                            <img src="cd.png" alt="CorelDRAW" class="tool-img">
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">CorelDRAW</div>
