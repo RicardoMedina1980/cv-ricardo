@@ -399,14 +399,13 @@
             box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
             transform: scale(1.05);
         }
-        .tool-svg, .tool-img { 
+        .tool-svg { 
             width: 52px; 
             height: 52px; 
             display: block; 
             transition: var(--transition);
-            object-fit: contain;
         }
-        .tool-chip:hover .tool-svg, .tool-chip:hover .tool-img {
+        .tool-chip:hover .tool-svg {
             filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.6));
             transform: scale(1.08);
         }
@@ -828,7 +827,10 @@
                     <!-- PHOTOSHOP -->
                     <div class="tool-chip" data-tool="photoshop">
                         <div class="tool-chip-icon">
-                            <img src="ps.png" alt="Adobe Photoshop" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#001E36"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#31A8FF" text-anchor="middle">Ps</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Photoshop</div>
@@ -839,7 +841,10 @@
                     <!-- ILLUSTRATOR -->
                     <div class="tool-chip" data-tool="illustrator">
                         <div class="tool-chip-icon">
-                            <img src="ai.png" alt="Adobe Illustrator" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#330000"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FF9A00" text-anchor="middle">Ai</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Illustrator</div>
@@ -850,7 +855,10 @@
                     <!-- PREMIERE PRO -->
                     <div class="tool-chip" data-tool="premiere">
                         <div class="tool-chip-icon">
-                            <img src="pr.png" alt="Adobe Premiere Pro" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#00005B"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#9999FF" text-anchor="middle">Pr</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Premiere Pro</div>
@@ -861,7 +869,10 @@
                     <!-- AUDITION -->
                     <div class="tool-chip" data-tool="audition">
                         <div class="tool-chip-icon">
-                            <img src="au.png" alt="Adobe Audition" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#1F063A"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#00CAFF" text-anchor="middle">Au</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe Audition</div>
@@ -872,7 +883,10 @@
                     <!-- INDESIGN -->
                     <div class="tool-chip" data-tool="indesign">
                         <div class="tool-chip-icon">
-                            <img src="id.png" alt="Adobe InDesign" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#49021F"/>
+                                <text x="30" y="40" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#FF3366" text-anchor="middle">Id</text>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">Adobe InDesign</div>
@@ -889,7 +903,11 @@
                     <!-- CORELDRAW -->
                     <div class="tool-chip" data-tool="coreldraw">
                         <div class="tool-chip-icon">
-                            <img src="cd.png" alt="CorelDRAW" class="tool-img">
+                            <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="60" height="60" rx="10" fill="#111"/>
+                                <circle cx="26" cy="30" r="14" fill="none" stroke="#00A4EF" stroke-width="3"/>
+                                <path d="M38 18 L46 30 L38 42" fill="none" stroke="#F7B500" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
                         </div>
                         <div class="tool-chip-info">
                             <div class="tool-chip-name">CorelDRAW</div>
