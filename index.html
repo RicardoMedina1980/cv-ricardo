@@ -343,6 +343,17 @@
         .lang-chip:hover { background: var(--gradient-1); color: #000; border-color: transparent; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); transform: translateY(-2px); }
         .lang-chip i { font-size: 0.9rem; }
 
+        /* English Flag Chip */
+        .flag-icon {
+            width: 22px;
+            height: 16px;
+            border-radius: 3px;
+            overflow: hidden;
+            display: inline-block;
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+        }
+
         .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
         .cert-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: var(--transition); position: relative; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
         .cert-card:hover { border-color: var(--border-hover); transform: translateY(-4px); background: var(--bg-card-hover); box-shadow: 0 0 30px rgba(0, 240, 255, 0.1); }
@@ -578,11 +589,19 @@
                 <div class="hero-meta" style="margin-top: 24px;">
                     <div class="hero-meta-item">
                         <span class="hero-meta-label">Ubicación</span>
-                        <span class="hero-meta-value">CABA, Argentina</span>
+                        <span class="hero-meta-value">Monte Castro, CABA, Argentina</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="hero-meta-label">Edad</span>
+                        <span class="hero-meta-value">46 años</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span class="hero-meta-label">Disponibilidad</span>
+                        <span class="hero-meta-value">Full Time</span>
                     </div>
                     <div class="hero-meta-item">
                         <span class="hero-meta-label">Modalidad</span>
-                        <span class="hero-meta-value">Full Time · Híbrido</span>
+                        <span class="hero-meta-value">Presencial / Remoto / Híbrido</span>
                     </div>
                     <div class="hero-meta-item">
                         <span class="hero-meta-label">Experiencia</span>
@@ -627,7 +646,7 @@
                         <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a Qwen">
                             <img src="qw.png" alt="Qwen logo">
                         </a>
-                        <h4 class="arial-name">qwen</h4>
+                        <h4 class="arial-name">Qwen</h4>
                         <p>Modelo de lenguaje avanzado para razonamiento complejo, generación de código y análisis de arquitectura de software.</p>
                     </div>
                     <div class="ai-card">
@@ -723,6 +742,64 @@
                 <div class="bento-icon"><i class="fas fa-puzzle-piece"></i></div>
                 <h3 class="bento-title iridescent-text">Resolución de problemas</h3>
                 <p class="bento-desc">Enfoque analítico para desafíos complejos.</p>
+            </div>
+
+            <div class="bento-item" data-softskill="equipo">
+                <div class="bento-icon"><i class="fas fa-users"></i></div>
+                <h3 class="bento-title iridescent-text">Trabajo en equipo</h3>
+                <p class="bento-desc">Colaboración efectiva, coordinación y sinergia en entornos multidisciplinarios.</p>
+            </div>
+
+            <div class="bento-item" data-softskill="liderazgo">
+                <div class="bento-icon"><i class="fas fa-chess-king"></i></div>
+                <h3 class="bento-title iridescent-text">Liderazgo</h3>
+                <p class="bento-desc">Capacidad para guiar equipos, tomar decisiones y asumir responsabilidades.</p>
+            </div>
+
+            <div class="bento-item" data-softskill="adaptabilidad">
+                <div class="bento-icon"><i class="fas fa-sync-alt"></i></div>
+                <h3 class="bento-title iridescent-text">Adaptabilidad</h3>
+                <p class="bento-desc">Flexibilidad ante cambios tecnológicos, metodológicos y organizacionales.</p>
+            </div>
+
+            <div class="bento-item" data-softskill="gestion">
+                <div class="bento-icon"><i class="fas fa-tasks"></i></div>
+                <h3 class="bento-title iridescent-text">Gestión integral</h3>
+                <p class="bento-desc">Solución de todo tipo de gestión: administrativa, operativa, de proyectos y de recursos.</p>
+            </div>
+
+            <div class="bento-item" data-softskill="critico">
+                <div class="bento-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3 class="bento-title iridescent-text">Pensamiento crítico</h3>
+                <p class="bento-desc">Análisis objetivo, evaluación de alternativas y toma de decisiones fundamentadas.</p>
+            </div>
+        </div>
+
+        <!-- INGLÉS AVANZADO -->
+        <div class="bento" style="margin-top: 16px;">
+            <div class="bento-item accent wide" data-softskill="ingles">
+                <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 14px;">
+                    <div class="bento-icon" style="margin-bottom: 0;">
+                        <svg class="flag-icon" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="60" height="40" fill="#012169"/>
+                            <path d="M0 0 L60 40 M60 0 L0 40" stroke="#fff" stroke-width="6"/>
+                            <path d="M0 0 L60 40 M60 0 L0 40" stroke="#C8102E" stroke-width="3"/>
+                            <path d="M30 0 V40 M0 20 H60" stroke="#fff" stroke-width="10"/>
+                            <path d="M30 0 V40 M0 20 H60" stroke="#C8102E" stroke-width="6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="bento-title iridescent-text" style="margin-bottom: 4px;">Inglés avanzado</h3>
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--accent); letter-spacing: 0.05em;">Advanced · C1</span>
+                    </div>
+                </div>
+                <p class="bento-desc">Dominio de programas de lectura y comprensión de texto hablado y escrito, con traducción en tiempo real. Comunicación fluida en entornos técnicos y profesionales.</p>
+                <div class="bento-tags" style="margin-top: 12px;">
+                    <span class="bento-tag">Lectura técnica</span>
+                    <span class="bento-tag">Comprensión oral</span>
+                    <span class="bento-tag">Traducción en tiempo real</span>
+                    <span class="bento-tag">Redacción profesional</span>
+                </div>
             </div>
         </div>
 
@@ -826,7 +903,6 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Adobe Creative Suite</h3>
                 <div class="tools-grid">
-                    <!-- PHOTOSHOP -->
                     <div class="tool-chip" data-tool="photoshop">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -840,7 +916,6 @@
                             <div class="tool-chip-desc">Edición y retoque fotográfico profesional, composición de imágenes y diseño de interfaces.</div>
                         </div>
                     </div>
-                    <!-- ILLUSTRATOR -->
                     <div class="tool-chip" data-tool="illustrator">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -854,7 +929,6 @@
                             <div class="tool-chip-desc">Creación de gráficos vectoriales, logotipos, ilustraciones y tipografía escalable.</div>
                         </div>
                     </div>
-                    <!-- PREMIERE PRO -->
                     <div class="tool-chip" data-tool="premiere">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -868,7 +942,6 @@
                             <div class="tool-chip-desc">Edición de video profesional, montaje, corrección de color y postproducción audiovisual.</div>
                         </div>
                     </div>
-                    <!-- AUDITION -->
                     <div class="tool-chip" data-tool="audition">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -882,7 +955,6 @@
                             <div class="tool-chip-desc">Edición, mezcla y restauración de audio profesional, podcasts y postproducción sonora.</div>
                         </div>
                     </div>
-                    <!-- INDESIGN -->
                     <div class="tool-chip" data-tool="indesign">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -902,7 +974,6 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Diseño vectorial</h3>
                 <div class="tools-grid">
-                    <!-- CORELDRAW con imagen local cd.png -->
                     <div class="tool-chip" data-tool="coreldraw">
                         <div class="tool-chip-icon">
                             <img src="cd.png" alt="CorelDRAW" class="tool-img">
@@ -919,7 +990,6 @@
             <div class="tools-category">
                 <h3 class="tools-category-title iridescent-text">Productividad</h3>
                 <div class="tools-grid">
-                    <!-- WORD -->
                     <div class="tool-chip" data-tool="word">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -938,7 +1008,6 @@
                             <div class="tool-chip-desc">Procesamiento de texto profesional, formatos avanzados y documentos complejos.</div>
                         </div>
                     </div>
-                    <!-- EXCEL -->
                     <div class="tool-chip" data-tool="excel">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -957,7 +1026,6 @@
                             <div class="tool-chip-desc">Hojas de cálculo, tablas dinámicas, fórmulas complejas y macros.</div>
                         </div>
                     </div>
-                    <!-- POWERPOINT -->
                     <div class="tool-chip" data-tool="powerpoint">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -973,7 +1041,6 @@
                             <div class="tool-chip-desc">Presentaciones profesionales con animaciones, transiciones y multimedia.</div>
                         </div>
                     </div>
-                    <!-- VISIO -->
                     <div class="tool-chip" data-tool="visio">
                         <div class="tool-chip-icon">
                             <svg class="tool-svg" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
@@ -1026,7 +1093,7 @@
         </div>
 
         <footer class="footer">
-            <div class="footer-brand"><span class="iridescent-text">Ricardo Medina</span> <em class="iridescent-text">· 2026</em></div>
+            <div class="footer-brand"><span class="iridescent-text">Ricardo Medina</span> <em class="iridescent-text">· 2027</em></div>
             <div style="display: flex; gap: 20px; align-items: center;">
                 <span>Monte Castro, CABA</span>
                 <a href="antecedentes_penales.pdf" target="_blank" style="color: var(--text-muted); text-decoration: none; font-size: 0.82rem;">
@@ -1163,7 +1230,13 @@
 
         const softData = {
             comunicacion: { icon: "fas fa-comments", title: "Comunicación clara", level: "Desarrollada", desc: "Transmitir ideas técnicas de manera efectiva a diferentes audiencias.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Claridad", "Adaptación", "Escucha activa"] },
-            resolucion: { icon: "fas fa-puzzle-piece", title: "Resolución de problemas", level: "Desarrollada", desc: "Enfoque analítico y sistemático para resolver problemas complejos.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Pensamiento analítico", "Lógica", "Creatividad"] }
+            resolucion: { icon: "fas fa-puzzle-piece", title: "Resolución de problemas", level: "Desarrollada", desc: "Enfoque analítico y sistemático para resolver problemas complejos.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Pensamiento analítico", "Lógica", "Creatividad"] },
+            equipo: { icon: "fas fa-users", title: "Trabajo en equipo", level: "Desarrollada", desc: "Colaboración efectiva, coordinación y sinergia en entornos multidisciplinarios.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Colaboración", "Coordinación", "Sinergia", "Empatía"] },
+            liderazgo: { icon: "fas fa-chess-king", title: "Liderazgo", level: "Desarrollada", desc: "Capacidad para guiar equipos, tomar decisiones y asumir responsabilidades.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Toma de decisiones", "Delegación", "Motivación", "Responsabilidad"] },
+            adaptabilidad: { icon: "fas fa-sync-alt", title: "Adaptabilidad", level: "Desarrollada", desc: "Flexibilidad ante cambios tecnológicos, metodológicos y organizacionales.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Flexibilidad", "Resiliencia", "Aprendizaje continuo"] },
+            gestion: { icon: "fas fa-tasks", title: "Gestión integral", level: "Desarrollada", desc: "Solución de todo tipo de gestión: administrativa, operativa, de proyectos y de recursos.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Gestión administrativa", "Gestión operativa", "Gestión de proyectos", "Gestión de recursos"] },
+            critico: { icon: "fas fa-lightbulb", title: "Pensamiento crítico", level: "Desarrollada", desc: "Análisis objetivo, evaluación de alternativas y toma de decisiones fundamentadas.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Análisis", "Evaluación", "Decisiones fundamentadas", "Objetividad"] },
+            ingles: { icon: "fas fa-language", title: "Inglés avanzado", level: "Avanzado · C1", desc: "Dominio de programas de lectura y comprensión de texto hablado y escrito, con traducción en tiempo real. Comunicación fluida en entornos técnicos y profesionales.", statLevel: "Avanzado", statExp: "Continuo", statProjects: "Internacional", skills: ["Lectura técnica", "Comprensión oral", "Traducción en tiempo real", "Redacción profesional", "Comunicación técnica"] }
         };
 
         const modal = document.getElementById('modal');
@@ -1228,7 +1301,7 @@
             const heroDesc = document.getElementById('heroDescText');
             if (!ttsBtn || !heroDesc) return;
 
-            const textToSpeak = "Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida, con la carrera en tramo final, con experiencia real en Java, Spring Boot y más de 15 años en producción multimedia profesional. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
+            const textToSpeak = "Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida, con la carrera en tramo final, con experiencia real en Java, Spring Boot y más de 15 años en producción multimedia profesional. Perfil orientado a solucionar todo tipo de gestión: administrativa, operativa, de proyectos y de recursos. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
             
             const words = textToSpeak.split(' ');
             heroDesc.innerHTML = words.map((w, i) => `<span class="tts-word" data-i="${i}">${w} </span>`).join('');
