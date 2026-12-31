@@ -289,13 +289,6 @@
         }
         .ai-card h4 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; text-transform: uppercase; }
         .ai-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
-        .ai-card h4.arial-name { font-family: Arial, Helvetica, sans-serif; text-transform: lowercase; font-size: 1rem; letter-spacing: 0.04em; }
-        .ai-logo-link {
-            display: flex; align-items: center; justify-content: center; width: 140px; height: 140px; border-radius: 20px; overflow: hidden;
-            border: 1px solid rgba(180, 0, 255, 0.3); transition: var(--transition); margin: 0 auto 18px auto; position: relative; cursor: pointer;
-        }
-        .ai-logo-link:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(0, 240, 255, 0.4); transform: scale(1.06); }
-        .ai-logo-link img, .ai-logo-link svg { width: 100%; height: 100%; object-fit: contain; display: block; }
 
         .octocat-neon {
             width: 80px;
@@ -404,6 +397,7 @@
             border: 1px solid rgba(0, 240, 255, 0.15);
             transition: var(--transition);
             overflow: hidden;
+            font-size: 1.8rem;
         }
         .tool-chip:hover .tool-chip-icon {
             background: rgba(0, 240, 255, 0.15);
@@ -496,7 +490,6 @@
             .nav-links { display: none; }
             .nav-logo-img { width: 28px; height: 28px; }
             .hero-avatar-ring { width: 170px; height: 170px; }
-            .ai-logo-link { width: 125px; height: 125px; }
         }
         @media (max-width: 600px) {
             .bento { grid-template-columns: 1fr; }
@@ -508,7 +501,6 @@
             .ai-section { padding: 32px 24px; }
             .ai-title { font-size: 1.2rem; }
             .modal-stats { grid-template-columns: 1fr; }
-            .ai-logo-link { width: 110px; height: 110px; }
         }
 
         @media print {
@@ -525,7 +517,6 @@
             .bento-tag, .tool-chip, .modal-skill, .lang-chip { background: #f5f5f5 !important; color: #333 !important; border-color: #ddd !important; }
             .contact-card.primary { background: #f5f5f5 !important; color: black !important; }
             .ai-section { background: #fafafa !important; border: 2px solid #ddd !important; }
-            .ai-logo-link { border: 1px solid #ddd !important; }
         }
     </style>
 </head>
@@ -576,13 +567,13 @@
                     Sistema operativo · Disponible para proyectos
                 </div>
                 <div class="hero-role">
-                    Diseñador gráfico digital · Programador · Diseñador web (estáticas y dinámicas) · Creador de multimedios · Refuerzo IA
+                    Diseñador gráfico digital · Programador · Diseñador web (estáticas y dinámicas) · Creador de contenidos audiovisuales · Refuerzo IA
                 </div>
                 <h1 class="hero-title">
                     <strong class="iridescent-text">TÉCNICO SUPERIOR EN ANÁLISIS DE SISTEMAS</strong>
                 </h1>
                 <p class="hero-desc" id="heroDescText">
-                    Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida con experiencia real en <span class="highlight">Java, Spring Boot</span> y más de 15 años en producción multimedia profesional. Potenciado por <span class="highlight">inteligencia artificial</span> para automatizar gestión y datos.
+                    Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Diseñador web de <span class="highlight">aplicaciones web para páginas y celulares</span> con HTML, PHP, Python y más. Combino formación académica sólida con experiencia real en <span class="highlight">Java, Spring Boot</span> y más de 15 años en producción multimedia profesional. Potenciado por <span class="highlight">inteligencia artificial</span> para automatizar gestión y datos.
                 </p>
                 <button class="hero-tts-btn" id="ttsBtn">
                     <i class="fas fa-volume-high"></i> Escuchar perfil
@@ -644,23 +635,19 @@
                 </div>
                 <div class="ai-grid">
                     <div class="ai-card">
-                        <a href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a Qwen">
-                            <img src="qw.png" alt="Qwen logo">
-                        </a>
-                        <h4 class="arial-name">Qwen</h4>
-                        <p>Modelo de lenguaje avanzado para razonamiento complejo, generación de código y análisis de arquitectura de software.</p>
+                        <div class="ai-card-icon"><i class="fas fa-robot"></i></div>
+                        <h4>Automatización Inteligente</h4>
+                        <p>Optimización de flujos de trabajo y procesos mediante inteligencia artificial avanzada.</p>
                     </div>
                     <div class="ai-card">
-                        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer" class="ai-logo-link" title="Ir a DeepSeek">
-                            <img src="ds.png" alt="DeepSeek logo">
-                        </a>
-                        <h4 class="arial-name">deepseek</h4>
-                        <p>Optimización de algoritmos y resolución de problemas lógicos profundos con modelos de IA de razonamiento de última generación.</p>
+                        <div class="ai-card-icon"><i class="fas fa-brain"></i></div>
+                        <h4>Análisis Predictivo</h4>
+                        <p>Procesamiento de datos y generación de insights mediante modelos de IA de última generación.</p>
                     </div>
                     <div class="ai-card">
                         <div class="ai-card-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
                         <h4>Prompt Engineering</h4>
-                        <p>Automatización de flujos de trabajo y generación de scripts mediante prompts avanzados y contextuales.</p>
+                        <p>Automatización de tareas complejas y generación de contenido mediante prompts avanzados.</p>
                     </div>
                 </div>
             </div>
@@ -707,14 +694,26 @@
         <div class="bento">
             <div class="bento-item" data-tool="sql">
                 <div class="bento-icon"><i class="fas fa-database"></i></div>
-                <h3 class="bento-title iridescent-text">SQL Databases</h3>
-                <p class="bento-desc">Diseño de esquemas, consultas complejas y optimización.</p>
+                <h3 class="bento-title iridescent-text">Bases de Datos Relacionales SQL</h3>
+                <p class="bento-desc">Diseño de esquemas relacionales, consultas complejas, normalización y optimización de bases de datos.</p>
             </div>
 
             <div class="bento-item" data-tool="web">
                 <div class="bento-icon"><i class="fas fa-code"></i></div>
                 <h3 class="bento-title iridescent-text">Web Full Stack</h3>
-                <p class="bento-desc">JavaScript, Python, PHP, HTML5, CSS3 y Bootstrap.</p>
+                <p class="bento-desc">Diseñador web de aplicaciones para páginas y celulares con HTML, PHP, Python, JavaScript, CSS3 y Bootstrap.</p>
+            </div>
+
+            <div class="bento-item" data-tool="mantenimiento">
+                <div class="bento-icon"><i class="fas fa-hdd"></i></div>
+                <h3 class="bento-title iridescent-text">Mantenimiento de Disco</h3>
+                <p class="bento-desc">Limpieza, protección y prevención de discos. Optimización del rendimiento y resguardo de información.</p>
+            </div>
+
+            <div class="bento-item" data-tool="instalador">
+                <div class="bento-icon"><i class="fab fa-windows"></i></div>
+                <h3 class="bento-title iridescent-text">Instalador de SO y Office</h3>
+                <p class="bento-desc">Instalación y configuración de Microsoft Office, Windows y distribuciones Linux en entornos productivos.</p>
             </div>
 
             <div class="bento-item" data-softskill="comunicacion">
@@ -733,12 +732,6 @@
                 <div class="bento-icon"><i class="fas fa-users"></i></div>
                 <h3 class="bento-title iridescent-text">Trabajo en equipo</h3>
                 <p class="bento-desc">Colaboración efectiva, coordinación y sinergia en entornos multidisciplinarios.</p>
-            </div>
-
-            <div class="bento-item" data-softskill="liderazgo">
-                <div class="bento-icon"><i class="fas fa-chess-king"></i></div>
-                <h3 class="bento-title iridescent-text">Liderazgo</h3>
-                <p class="bento-desc">Capacidad para guiar equipos, tomar decisiones y asumir responsabilidades.</p>
             </div>
 
             <div class="bento-item" data-softskill="adaptabilidad">
@@ -796,6 +789,7 @@
                 <span class="lang-chip"><i class="fab fa-js"></i> JavaScript</span>
                 <span class="lang-chip"><i class="fab fa-css3-alt"></i> CSS</span>
                 <span class="lang-chip"><i class="fab fa-html5"></i> HTML</span>
+                <span class="lang-chip"><i class="fab fa-python"></i> Python</span>
             </div>
         </div>
 
@@ -998,7 +992,7 @@
             </div>
 
             <div class="tools-category">
-                <h3 class="tools-category-title iridescent-text">Productividad</h3>
+                <h3 class="tools-category-title iridescent-text">📁 Herramientas de Paquete de Microsoft Office</h3>
                 <div class="tools-grid">
                     <div class="tool-chip" data-tool="word">
                         <div class="tool-chip-icon">
@@ -1209,7 +1203,7 @@
             } catch(e) {}
         }
 
-        document.querySelectorAll('.bento-item, .cert-card, .tool-chip, .contact-card, .nav-link, .nav-cta, .ai-card, .ai-logo-link, .lang-chip').forEach(el => {
+        document.querySelectorAll('.bento-item, .cert-card, .tool-chip, .contact-card, .nav-link, .nav-cta, .ai-card, .lang-chip').forEach(el => {
             el.addEventListener('mouseenter', () => playSound(1200, 'sine', 0.06, 0.02));
             el.addEventListener('click', () => { playSound(600, 'square', 0.08, 0.04); setTimeout(() => playSound(900, 'sine', 0.1, 0.03), 60); });
         });
@@ -1223,8 +1217,10 @@
         });
 
         const toolData = {
-            sql: { icon: "fas fa-database", title: "SQL Databases", level: "Conocimientos avanzados", desc: "Diseño de esquemas, consultas complejas, optimización y normalización.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices"] },
-            web: { icon: "fas fa-code", title: "Web Full Stack", level: "Conocimientos avanzados", desc: "Desarrollo frontend/backend con stack diverso: Java, Python, PHP, JavaScript, CSS3.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs"] },
+            sql: { icon: "fas fa-database", title: "Bases de Datos Relacionales SQL", level: "Conocimientos avanzados", desc: "Diseño de esquemas relacionales, consultas complejas, normalización y optimización de bases de datos.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+10 DBs", skills: ["SQL Server", "MySQL", "Optimización", "Stored Procedures", "Índices", "Modelo relacional"] },
+            web: { icon: "fas fa-code", title: "Web Full Stack", level: "Conocimientos avanzados", desc: "Diseñador web de aplicaciones para páginas y celulares con HTML, PHP, Python, JavaScript, CSS3 y Bootstrap.", statLevel: "Conocimientos avanzados", statExp: "3 años", statProjects: "+8 sitios", skills: ["JavaScript", "Python", "PHP", "HTML5/CSS3", "Bootstrap", "REST APIs", "Responsive", "Mobile-first"] },
+            mantenimiento: { icon: "fas fa-hdd", title: "Mantenimiento de Disco", level: "Conocimientos avanzados", desc: "Limpieza, protección y prevención de discos. Optimización del rendimiento y resguardo de información.", statLevel: "Conocimientos avanzados", statExp: "10+ años", statProjects: "50+", skills: ["Limpieza de disco", "Protección de datos", "Prevención", "Desfragmentación", "Respaldo"] },
+            instalador: { icon: "fab fa-windows", title: "Instalador de SO y Office", level: "Conocimientos avanzados", desc: "Instalación y configuración de Microsoft Office, Windows y distribuciones Linux en entornos productivos.", statLevel: "Conocimientos avanzados", statExp: "15+ años", statProjects: "100+", skills: ["Windows", "Linux", "Microsoft Office", "Instalación", "Configuración", "Soporte técnico"] },
             multimedios: { icon: "fas fa-palette", title: "Producción Multimedia Integral", level: "Conocimientos avanzados", desc: "Dominio experto de Adobe Creative Suite y CorelDRAW para diseño, edición de video, audio y postproducción.", statLevel: "Conocimientos avanzados", statExp: "15+ años", statProjects: "100+", skills: ["Photoshop", "Illustrator", "Premiere Pro", "Audition", "InDesign", "CorelDRAW", "Diseño vectorial", "Postproducción"] },
             photoshop: { icon: "fas fa-image", title: "Adobe Photoshop", level: "Conocimientos avanzados", desc: "Edición y retoque fotográfico profesional, composición de imágenes y diseño de interfaces.", statLevel: "Conocimientos avanzados", statExp: "10+ años", statProjects: "50+", skills: ["Retoque", "Composición", "Máscaras", "Corrección de color"] },
             illustrator: { icon: "fas fa-pen-nib", title: "Adobe Illustrator", level: "Conocimientos avanzados", desc: "Creación de gráficos vectoriales, logotipos, ilustraciones y tipografía escalable.", statLevel: "Conocimientos avanzados", statExp: "8+ años", statProjects: "30+", skills: ["Vectorial", "Logotipos", "Tipografía", "Ilustración", "Arte digital"] },
@@ -1242,7 +1238,6 @@
             comunicacion: { icon: "fas fa-comments", title: "Comunicación clara", level: "Desarrollada", desc: "Transmitir ideas técnicas de manera efectiva a diferentes audiencias.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Claridad", "Adaptación", "Escucha activa"] },
             resolucion: { icon: "fas fa-puzzle-piece", title: "Resolución de problemas", level: "Desarrollada", desc: "Enfoque analítico y sistemático para resolver problemas complejos.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Pensamiento analítico", "Lógica", "Creatividad"] },
             equipo: { icon: "fas fa-users", title: "Trabajo en equipo", level: "Desarrollada", desc: "Colaboración efectiva, coordinación y sinergia en entornos multidisciplinarios.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Colaboración", "Coordinación", "Sinergia", "Empatía"] },
-            liderazgo: { icon: "fas fa-chess-king", title: "Liderazgo", level: "Desarrollada", desc: "Capacidad para guiar equipos, tomar decisiones y asumir responsabilidades.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Toma de decisiones", "Delegación", "Motivación", "Responsabilidad"] },
             adaptabilidad: { icon: "fas fa-sync-alt", title: "Adaptabilidad", level: "Desarrollada", desc: "Flexibilidad ante cambios tecnológicos, metodológicos y organizacionales.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Flexibilidad", "Resiliencia", "Aprendizaje continuo"] },
             gestion: { icon: "fas fa-tasks", title: "Gestión integral", level: "Desarrollada", desc: "Solución de todo tipo de gestión: administrativa, operativa, de proyectos y de recursos.", statLevel: "Alta", statExp: "Laboral", statProjects: "Múltiples", skills: ["Gestión administrativa", "Gestión operativa", "Gestión de proyectos", "Gestión de recursos"] },
             critico: { icon: "fas fa-lightbulb", title: "Pensamiento crítico", level: "Desarrollada", desc: "Análisis objetivo, evaluación de alternativas y toma de decisiones fundamentadas.", statLevel: "Alta", statExp: "Técnica", statProjects: "Reales", skills: ["Análisis", "Evaluación", "Decisiones fundamentadas", "Objetividad"] },
@@ -1311,7 +1306,7 @@
             const heroDesc = document.getElementById('heroDescText');
             if (!ttsBtn || !heroDesc) return;
 
-            const textToSpeak = "Soy técnico superior en análisis de sistemas, diseñador gráfico digital, programador con refuerzo de inteligencia artificial, diseñador de páginas web estáticas y dinámicas, y creador de multimedios. Combino formación técnica superior con más de 15 años de experiencia en producción multimedia profesional. Domino Adobe Creative Suite y CorelDRAW para diseño, edición de video, audio y maquetación editorial. Perfil orientado a solucionar todo tipo de gestión: administrativa, operativa, de proyectos y de recursos. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
+            const textToSpeak = "Soy técnico superior en análisis de sistemas, diseñador gráfico digital, programador con refuerzo de inteligencia artificial, diseñador web de aplicaciones para páginas y celulares con HTML, PHP y Python, y creador de contenidos audiovisuales. Combino formación técnica superior con más de 15 años de experiencia en producción multimedia profesional. Domino Adobe Creative Suite y CorelDRAW para diseño, edición de video, audio y maquetación editorial. Conozco bases de datos relacionales SQL, mantenimiento de disco en limpieza, protección y prevención, e instalación de Microsoft Office, Windows y Linux. Perfil orientado a solucionar todo tipo de gestión: administrativa, operativa, de proyectos y de recursos. Potenciado por inteligencia artificial para automatizar y optimizar flujos de trabajo.";
             
             const words = textToSpeak.split(' ');
             heroDesc.innerHTML = words.map((w, i) => `<span class="tts-word" data-i="${i}">${w} </span>`).join('');
