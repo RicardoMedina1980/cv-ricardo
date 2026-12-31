@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ricardo Medina — Diseñador Gráfico Digital · Programador Web</title>
+    <title>Ricardo Medina — Técnico Superior en Análisis de Sistemas</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="riki.png">
@@ -194,7 +194,7 @@
         }
         @keyframes tagGlow { 0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.15); } 50% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.35); } }
         .hero-tag .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; box-shadow: 0 0 8px var(--accent); }
-        .hero-role { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-3); margin-bottom: 14px; letter-spacing: 0.08em; position: relative; z-index: 2; }
+        .hero-role { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent-3); margin-bottom: 14px; letter-spacing: 0.08em; position: relative; z-index: 2; line-height: 1.6; }
         .hero-role::before { content: '> '; color: var(--accent-4); animation: blink 1.2s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
         .hero-title {
@@ -575,9 +575,11 @@
                     <span class="dot"></span>
                     Sistema operativo · Disponible para proyectos
                 </div>
-                <div class="hero-role">Diseñador gráfico digital · Programador · Refuerzo IA</div>
+                <div class="hero-role">
+                    Diseñador gráfico digital · Programador · Diseñador web (estáticas y dinámicas) · Creador de multimedios · Refuerzo IA
+                </div>
                 <h1 class="hero-title">
-                    <strong class="iridescent-text">DISEÑADOR GRÁFICO DIGITAL · PROGRAMADOR WEB</strong>
+                    <strong class="iridescent-text">TÉCNICO SUPERIOR EN ANÁLISIS DE SISTEMAS</strong>
                 </h1>
                 <p class="hero-desc" id="heroDescText">
                     Perfil técnico superior con especialización en análisis y desarrollo de sistemas. Combino formación académica sólida con experiencia real en <span class="highlight">Java, Spring Boot</span> y más de 15 años en producción multimedia profesional. Potenciado por <span class="highlight">inteligencia artificial</span> para automatizar gestión y datos.
@@ -829,7 +831,6 @@
                 <a href="Photoshop.pdf" target="_blank" class="cert-action">Ver certificado PDF <i class="fas fa-arrow-right"></i></a>
             </div>
 
-            <!-- NUEVA CREDENCIAL: Diseño gráfico y arte digital con Adobe Illustrator -->
             <div class="cert-card" id="certIllustrator">
                 <span class="cert-badge orange">Adobe</span>
                 <h3 class="cert-title iridescent-text">Diseño gráfico y arte digital con Adobe Illustrator</h3>
@@ -885,7 +886,6 @@
             </div>
         </div>
 
-        <!-- SECCIÓN UNIFICADA: PRODUCCIÓN MULTIMEDIA + HERRAMIENTAS DE EDICIÓN -->
         <div class="section-header" id="tools">
             <div>
                 <h2 class="section-title iridescent-text">Producción multimedia y herramientas de edición</h2>
@@ -894,7 +894,6 @@
         </div>
 
         <div class="tools-section">
-            <!-- Tarjeta destacada de Producción Multimedia (unificada) -->
             <div class="tools-category">
                 <div class="bento-item accent wide" style="margin-bottom: 24px; cursor: default;">
                     <div>
@@ -1312,7 +1311,7 @@
             const heroDesc = document.getElementById('heroDescText');
             if (!ttsBtn || !heroDesc) return;
 
-            const textToSpeak = "Soy diseñador gráfico digital, programador con refuerzo de inteligencia artificial, y diseñador de páginas web estáticas y dinámicas. Combino formación técnica superior en análisis de sistemas con más de 15 años de experiencia en producción multimedia profesional. Domino Adobe Creative Suite y CorelDRAW para diseño, edición de video, audio y maquetación editorial. Perfil orientado a solucionar todo tipo de gestión: administrativa, operativa, de proyectos y de recursos. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
+            const textToSpeak = "Soy técnico superior en análisis de sistemas, diseñador gráfico digital, programador con refuerzo de inteligencia artificial, diseñador de páginas web estáticas y dinámicas, y creador de multimedios. Combino formación técnica superior con más de 15 años de experiencia en producción multimedia profesional. Domino Adobe Creative Suite y CorelDRAW para diseño, edición de video, audio y maquetación editorial. Perfil orientado a solucionar todo tipo de gestión: administrativa, operativa, de proyectos y de recursos. Potenciado por inteligencia artificial, utilizando Qwen y DeepSeek para automatizar y optimizar flujos de trabajo.";
             
             const words = textToSpeak.split(' ');
             heroDesc.innerHTML = words.map((w, i) => `<span class="tts-word" data-i="${i}">${w} </span>`).join('');
